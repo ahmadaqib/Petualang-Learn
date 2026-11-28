@@ -21,7 +21,8 @@ export const MAX_PROFILES = 4;
 export function createDefaultSettings(mode: Mode): Settings {
   return {
     ...DEFAULT_AUDIO_SETTINGS,
-    soundEnabled: mode === 'junior',
+    // On for both modes; existing profiles keep the choice they saved.
+    soundEnabled: true,
     autoReadAloud: false,
     textScale: 100,
     reducedMotion: 'system',

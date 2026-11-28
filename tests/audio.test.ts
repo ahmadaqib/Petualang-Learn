@@ -133,7 +133,8 @@ describe('interface audio', () => {
       button.click();
       expect(frequencies).toEqual([]);
 
-      configureSound(createDefaultSettings('pro'));
+      // A profile that turned sound off stays silent, even on a button that plays before a profile exists.
+      configureSound({ ...createDefaultSettings('pro'), soundEnabled: false });
       button.dataset.sfxEnabled = 'true';
       button.click();
       expect(frequencies).toEqual([]);
