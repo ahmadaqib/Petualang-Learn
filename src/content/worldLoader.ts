@@ -1,4 +1,5 @@
 import type { Lesson, World } from './schema';
+import { shuffleAnswerChoices } from './shuffleChoices';
 
 export interface WorldBundle {
   world: World;
@@ -62,8 +63,13 @@ export function loadWorldBundle(worldId: string): Promise<WorldBundle> {
     }
   })();
 
-  cache.set(worldId, promise);
-  return promise;
+  const shuffled = promise.then((bundle) => {
+    shuffleAnswerChoices(bundle.world);
+    shuffleAnswerChoices(bundle.lessons);
+    return bundle;
+  });
+  cache.set(worldId, shuffled);
+  return shuffled;
 }
 
 export function prefetchWorldBundle(worldId: string): void {

@@ -1,3 +1,4 @@
+import { shuffleAnswerChoices } from './shuffleChoices';
 import { world as world_a01, lessons as lessons_a01 } from './worlds/a01-kota-web';
 import { world as world_a02, lessons as lessons_a02 } from './worlds/a02-hutan-html';
 import { world as world_a03, lessons as lessons_a03 } from './worlds/a03-bengkel-css';
@@ -75,6 +76,10 @@ export const ALL_LESSONS: Lesson[] = [
   ...lessons_b09,
   ...lessons_b10,
 ];
+
+// Same module objects as the lazy loader, so a world is shuffled once whichever path reaches it first.
+shuffleAnswerChoices(WORLDS);
+shuffleAnswerChoices(ALL_LESSONS);
 
 export const LESSONS_BY_ID: Record<string, Lesson> = Object.fromEntries(
   ALL_LESSONS.map((l) => [l.id, l]),
