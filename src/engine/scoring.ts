@@ -5,6 +5,8 @@ export const XP_RULES = {
   RETRY_CORRECT: 3,
   LESSON_COMPLETE: 20,
   THREE_STAR_BONUS: 15,
+  /** Share of a run's XP a replay earns as practice, at most once per lesson per local day. */
+  REPLAY_PRACTICE_RATIO: 0.15,
   LEITNER_SESSION: 15,
   BOSS_PASS: 50,
   SIDE_QUEST: 25,
@@ -34,6 +36,46 @@ export function calculateLessonXp(params: {
   const finishXp = params.isSideQuest ? XP_RULES.SIDE_QUEST : XP_RULES.LESSON_COMPLETE;
   const starBonus = !params.isSideQuest && params.stars === 3 ? XP_RULES.THREE_STAR_BONUS : 0;
   return qXp + finishXp + starBonus;
+}
+
+export interface PrevLessonRecord {
+  stars: 0 | 1 | 2 | 3;
+  completedAt?: string;
+  attempts: number;
+  placed?: boolean;
+  lastPracticeXpDate?: string;
+}
+
+export interface LessonXpResult {
+  xpEarned: number;
+  /** Set when the run is a replay of a lesson already completed. */
+  replay?: { practiceXp: number; starBonusXp: number };
+}
+
+/**
+ * A replay is rewarded as practice, not as a new lesson, so XP cannot be farmed from an easy lesson.
+ * Full XP still goes to the first real completion. A lesson unlocked by the Pro placement test was never played,
+ * and records written before `placed` existed are recognised by their one 1-star attempt: both count as first.
+ */
+export function calculateLessonXpWithReplay(params: {
+  firstTryCorrect: number;
+  retryCorrect: number;
+  stars: 0 | 1 | 2 | 3;
+  isSideQuest?: boolean;
+  prev?: PrevLessonRecord;
+  today: string;
+}): LessonXpResult {
+  const fullXp = calculateLessonXp(params);
+  const prev = params.prev;
+  const firstRealCompletion =
+    !prev?.completedAt || prev.placed === true || (prev.stars === 1 && prev.attempts === 1);
+  if (firstRealCompletion) return { xpEarned: fullXp };
+
+  const starBonusXp =
+    !params.isSideQuest && params.stars === 3 && prev.stars < 3 ? XP_RULES.THREE_STAR_BONUS : 0;
+  const practiceXp =
+    prev.lastPracticeXpDate === params.today ? 0 : Math.round(fullXp * XP_RULES.REPLAY_PRACTICE_RATIO);
+  return { xpEarned: starBonusXp + practiceXp, replay: { practiceXp, starBonusXp } };
 }
 
 export function xpRequiredForLevel(level: number): number {

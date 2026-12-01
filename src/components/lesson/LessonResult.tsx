@@ -33,6 +33,8 @@ export interface LessonResultProps {
   totalCount: number;
   isSideQuest?: boolean;
   xpEarned: number;
+  /** A replay of a completed lesson: XP comes as practice (once a day) plus a first-time ★★★ bonus. */
+  replay?: { practiceXp: number; starBonusXp: number };
   /** The profile's XP before completeLesson ran. The level is compared before and after without touching the store. */
   xpBefore: number;
   recap: string;
@@ -143,6 +145,7 @@ export const LessonResult: React.FC<LessonResultProps> = (props) => {
     totalCount,
     isSideQuest,
     xpEarned,
+    replay,
     xpBefore,
     recap,
     atWork,
@@ -172,7 +175,7 @@ export const LessonResult: React.FC<LessonResultProps> = (props) => {
   const answersXp = firstTryCount * XP_RULES.FIRST_TRY_CORRECT + retryCount * XP_RULES.RETRY_CORRECT;
   const finishXp = isSideQuest ? XP_RULES.SIDE_QUEST : XP_RULES.LESSON_COMPLETE;
   const bonusXp = !isSideQuest && earned === 3 ? XP_RULES.THREE_STAR_BONUS : 0;
-  const linesAdd = answersXp + finishXp + bonusXp === xpEarned;
+  const linesAdd = !replay && answersXp + finishXp + bonusXp === xpEarned;
 
   // Sequence state. Everything is in the DOM from frame 0: a state change here only moves a number or mounts a banner.
   const rootRef = useRef<HTMLDivElement>(null);
@@ -374,6 +377,19 @@ export const LessonResult: React.FC<LessonResultProps> = (props) => {
             <XpLine label="Jawaban benar" value={answersXp} start={T + 320} skip={skipped} pro={pro} />
             <XpLine label="Pelajaran selesai" value={finishXp} start={T + 380} skip={skipped} pro={pro} />
             {bonusXp > 0 && <XpLine label="Bonus ★★★" value={bonusXp} start={T + 430} skip={skipped} pro={pro} />}
+          </>
+        ) : replay ? (
+          <>
+            {replay.practiceXp > 0 ? (
+              <XpLine label="Latihan ulang" value={replay.practiceXp} start={T + 320} skip={skipped} pro={pro} />
+            ) : (
+              <p className="pw-small pw-fx-rise text-[var(--ink-2)]" style={at(T + 320)}>
+                XP latihan untuk pelajaran ini sudah kamu dapat hari ini. Coba lagi besok, atau lanjut ke Kotak Ulang.
+              </p>
+            )}
+            {replay.starBonusXp > 0 && (
+              <XpLine label="Bonus ★★★ pertama" value={replay.starBonusXp} start={T + 380} skip={skipped} pro={pro} />
+            )}
           </>
         ) : null}
         <div

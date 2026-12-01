@@ -46,7 +46,8 @@ export const contractWorkflow = makeLesson({
       alt: t('Dokumen janji berisi alamat, isi pesanan, dan contoh jawaban.', 'Satu dokumen kontrak berisi alamat, isi pesanan, dan contoh jawaban yang disepakati dua tim.'),
       code: {
         lang: 'text',
-        code: 'paths:\n  /pesanan:\n    post:\n      requestBody: { produk_id: integer, jumlah: integer }\n      responses:\n        201: { id: integer, status: string }\n        400: { pesan: string }',
+        // A sketch of the contract's content. Real OpenAPI nests each body under content > application/json > schema.
+        code: '# Ringkasan isi kontrak, bukan sintaks OpenAPI lengkap\npaths:\n  /pesanan:\n    post:\n      requestBody: { produk_id: integer, jumlah: integer }\n      responses:\n        201: { id: integer, status: string }\n        400: { pesan: string }',
       },
       body: [
         rJunior('Dua tim menulis janji dulu. Isinya: apa yang dikirim dan apa jawabannya. '),

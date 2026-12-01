@@ -208,6 +208,11 @@ export const LessonSchema = z.object({
   estMinutes: z.number().min(1).max(15),
   introducesTerms: z.array(z.string()),
   usesTerms: z.array(z.string()),
+  /**
+   * Terms taught in a world the learner may not have opened yet (unlock rules allow skipping it). The lesson links
+   * each one to the glossary in its own text, so the definition is one tap away. See termPrerequisites.ts.
+   */
+  recapsTerms: z.array(z.string()).optional(),
   stickerId: z.string().optional(),
   warmupFrom: z.string().optional(),
   steps: z.array(StepSchema).min(4),
@@ -346,6 +351,9 @@ export const ProfileSchema = z.object({
       completedAt: z.string().optional(),
       stepIndex: z.number().int().min(0).optional(),
       attempts: z.number().int().min(0),
+      // Added 2026-12: optional, so profiles saved before and builds rolled back both keep working.
+      placed: z.boolean().optional(),
+      lastPracticeXpDate: z.string().optional(),
     }),
   ),
   bosses: z.record(

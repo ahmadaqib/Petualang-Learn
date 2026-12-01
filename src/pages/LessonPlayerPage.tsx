@@ -491,6 +491,7 @@ interface Submitted {
 interface ResultSummary {
   stars: 0 | 1 | 2 | 3;
   xpEarned: number;
+  replay?: { practiceXp: number; starBonusXp: number };
   xpBefore: number;
   firstTryCount: number;
   retryCount: number;
@@ -950,6 +951,7 @@ function LessonPlayer({ pelajaranId, profileId }: { pelajaranId: string; profile
     setResultSummary({
       stars: res.stars,
       xpEarned: res.xpEarned,
+      replay: res.replay,
       xpBefore,
       firstTryCount,
       retryCount,
@@ -1159,6 +1161,7 @@ function LessonPlayer({ pelajaranId, profileId }: { pelajaranId: string; profile
           totalCount={resultSummary.totalCount}
           isSideQuest={lesson.isSideQuest}
           xpEarned={resultSummary.xpEarned}
+          replay={resultSummary.replay}
           xpBefore={resultSummary.xpBefore}
           recap={resolveTxt(lesson.recap, mode)}
           atWork={lesson.atWork}

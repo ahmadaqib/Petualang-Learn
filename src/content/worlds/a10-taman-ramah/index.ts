@@ -954,7 +954,7 @@ export const lessons: Lesson[] = [
     steps: [
       storyStep('a10/daftar-periksa-taman.svg', [
         rJunior(
-          'Pak Udin memeriksa lampu, papan arah, dan jalur sebelum taman dibuka. Apa yang perlu dicek di web?',
+          'Raka memeriksa lampu, papan arah, dan jalur sebelum taman dibuka. Apa yang perlu dicek di web?',
         ),
         rPro(
           'Sebelum halaman baru dirilis, tim memeriksa aksesibilitas seperti petugas mengecek taman sebelum dibuka.',

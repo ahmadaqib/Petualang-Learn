@@ -707,7 +707,7 @@ export const lessons: Lesson[] = [
           id: 'a09-l02-q8j',
           type: 'scenario',
           modes: ['junior'],
-          story: t('Bu Laras bertanya hobi murid. Setiap murid hanya boleh memilih satu hobi.'),
+          story: t('Nadia bertanya hobi murid. Setiap murid hanya boleh memilih satu hobi.'),
           prompt: t('Kotak pilihan apa yang cocok?'),
           choices: [
             { id: 'radio', label: t('Radio') },
@@ -1550,8 +1550,8 @@ export const lessons: Lesson[] = [
           id: 'a09-l04-q3',
           type: 'scenario',
           story: t(
-            'Bu Laras membuat aplikasi tabungan bank untuk kakek dan nenek.',
-            'Bu Laras merancang aplikasi kesehatan dan tabungan bank untuk semua usia, termasuk orang tua.',
+            'Nadia membuat aplikasi tabungan bank untuk kakek dan nenek.',
+            'Nadia merancang aplikasi kesehatan dan tabungan bank untuk semua usia, termasuk orang tua.',
           ),
           prompt: t('Gaya apa yang paling tepat?', 'Gaya UI mana yang paling tepat?'),
           difficulty: 2,
@@ -1569,7 +1569,7 @@ export const lessons: Lesson[] = [
               id: 'neu',
               label: t('Gaya kaca yang buram', 'Neumorphism'),
               explainWrong: t(
-                'Latar tembus pandang bisa mengganggu bacaan. Bu Laras perlu menjaga tulisan tetap terbaca.',
+                'Latar tembus pandang bisa mengganggu bacaan. Nadia perlu menjaga tulisan tetap terbaca.',
                 'Neumorphism berkontras rendah, jadi sulit dibaca orang tua.',
               ),
             },
@@ -1577,7 +1577,7 @@ export const lessons: Lesson[] = [
           answer: 'flat',
           explainCorrect: t(
             'Gaya polos mudah dibaca dan terasa aman. Seperti seragam rapi di kantor bank.',
-            'Flat 2.0 membantu membedakan tombol dari latar. Bu Laras bisa menjaga kontras teks dan tombol tetap tinggi.',
+            'Flat 2.0 membantu membedakan tombol dari latar. Nadia bisa menjaga kontras teks dan tombol tetap tinggi.',
           ),
           hints: [t('Pikirkan mata kakek dan nenek saat membaca.', 'Pertimbangkan kontras dan kesan serius.')],
           tags: ['gaya-ui', 'kontras'],

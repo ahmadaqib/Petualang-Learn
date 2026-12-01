@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import { MODE_CHOICE_LABEL, MODE_LABEL } from '@/app/modeConfig';
 import { ALL_LESSONS, WORLDS_BY_ID } from '@/content/curriculum';
 import type { Mode } from '@/content/schema';
-import { calculateNormalizedGain, calculateRetention, getNormalizedGainCategory } from '@/engine/scoring';
 import { useAppStore } from '@/store/useAppStore';
 import { Button } from '@/components/ui/Button';
 import { CompanionGate } from '@/components/ui/CompanionGate';
@@ -199,8 +198,9 @@ export const CompanionPage: React.FC = () => {
               const max = rec.pre!.max;
               const post = rec.post?.score;
               const retain = rec.retain?.score;
-              const gain = post !== undefined ? calculateNormalizedGain(pre, post, max) : null;
-              const ret = post !== undefined && retain !== undefined ? calculateRetention(post, retain) : null;
+              // Six questions are too few for a gain score or a "rendah/tinggi" label: a companion could read one
+              // unlucky answer as a verdict on the child. Only the raw counts and their change are shown.
+              const change = post !== undefined ? post - pre : null;
               return (
                 <div key={world.id} className="space-y-2 rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--cream)] p-4">
                   <div className="font-extrabold">{world.title}</div>
@@ -218,10 +218,13 @@ export const CompanionPage: React.FC = () => {
                       <ProgressBar value={(retain / max) * 100} label="7 hari" color="var(--world-600)" />
                     </>
                   )}
-                  {gain !== null && (
+                  {change !== null && (
                     <div className="text-xs font-bold text-[var(--ink-2)] pt-1">
-                      Kenaikan ternormalisasi: {gain} ({getNormalizedGainCategory(gain)})
-                      {ret !== null && ` · Retensi 7 hari: ${ret}`}
+                      {change > 0
+                        ? `Awal ke akhir: ${change} soal lebih banyak yang benar`
+                        : change === 0
+                          ? 'Awal ke akhir: jumlah benar sama'
+                          : `Awal ke akhir: ${-change} soal lebih sedikit yang benar`}
                     </div>
                   )}
                 </div>

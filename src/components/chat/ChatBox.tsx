@@ -286,7 +286,7 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ threadKey, endpoint, buildBody
               e.preventDefault();
               ask(draft);
             }}
-            className="flex items-end gap-2 rounded-[26px] border border-[var(--line-strong)] bg-[var(--paper)] py-2 pl-4 pr-2 shadow-sm focus-within:border-[var(--world-600)]"
+            className="flex items-end gap-2 rounded-[26px] border border-[var(--line-strong)] bg-[var(--paper)] py-2 pl-4 pr-2 shadow-sm focus-within:border-[var(--world-600)] pw-focus-ring-within"
           >
             <label htmlFor={inputId} className="visually-hidden">Pertanyaanmu</label>
             <textarea

@@ -329,7 +329,7 @@ export const lessons: Lesson[] = [
       storyStep('a06/tukang-sepatu.svg', [
         rText(
           'Tukang sepatu di desa memakai ukuran kakinya sendiri untuk semua sepatu. Banyak warga jadi kesempitan atau kebesaran. Bagaimana tukang sepatu bisa membuat sepatu yang pas?',
-          'Tim Toko Rani merasa tombol Simpan sudah jelas, tetapi Bu Laras tidak menemukannya. Seperti tukang sepatu yang memakai ukuran kakinya sendiri untuk seluruh desa.',
+          'Tim Toko Rani merasa tombol Simpan sudah jelas, tetapi Dimas tidak menemukannya. Seperti tukang sepatu yang memakai ukuran kakinya sendiri untuk seluruh desa.',
         ),
       ]),
       conceptStep({
@@ -510,8 +510,8 @@ export const lessons: Lesson[] = [
           id: 'a06-l01-q5',
           type: 'scenario',
           story: t(
-            'Bito membuat aplikasi jadwal belajar. Bu Laras sudah mengisi jadwalnya. Ia membuka 3 menu, tetapi belum bisa menyimpan.',
-            'Tim Bito membuat aplikasi jadwal belajar dengan fitur lengkap. Tombol "Simpan" tersembunyi di tiga menu kecil, jadi Bu Laras terus gagal menyimpan.',
+            'Bito membuat aplikasi jadwal belajar. Nadia sudah mengisi jadwalnya. Ia membuka 3 menu, tetapi belum bisa menyimpan.',
+            'Tim Bito membuat aplikasi jadwal belajar dengan fitur lengkap. Tombol "Simpan" tersembunyi di tiga menu kecil, jadi Nadia terus gagal menyimpan.',
           ),
           prompt: t('Apa yang paling perlu Bito perbaiki?', 'Sifat UX mana yang paling perlu dibetulkan?'),
           difficulty: 2,
@@ -535,7 +535,7 @@ export const lessons: Lesson[] = [
           ),
           hints: [
             t(
-              'Ingat apa yang dicari Bu Laras, tetapi tidak ditemukannya.',
+              'Ingat apa yang dicari Nadia, tetapi tidak ditemukannya.',
               'Cari sifat yang berkaitan dengan letak tombol.',
             ),
           ],

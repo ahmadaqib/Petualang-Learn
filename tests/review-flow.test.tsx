@@ -48,6 +48,33 @@ it('explains the wrong choice in scheduled review', () => {
   expect(screen.getByText('Soal ini muncul lagi nanti.')).toBeInTheDocument();
 });
 
+it('asks a missed card once more at the end, while Leitner keeps only the first answer', () => {
+  const id = seedProfile();
+  useAppStore.getState().answerLeitnerCard('a01-l01-r1', false, '2020-01-01');
+  const before = useAppStore.getState().profiles[id].leitner['a01-l01-r1'];
+  const xpBefore = useAppStore.getState().profiles[id].xp;
+  renderReview();
+
+  fireEvent.click(screen.getByRole('button', { name: /Mulai ulang/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Dapur restoran' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Periksa' }));
+  const afterFirst = useAppStore.getState().profiles[id].leitner['a01-l01-r1'];
+  fireEvent.click(screen.getByRole('button', { name: 'Lanjut →' }));
+
+  expect(screen.getByText(/Coba sekali lagi/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Ruang makan' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Periksa' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Lanjut →' }));
+
+  expect(screen.getByRole('heading', { name: /Kotak Ulang selesai/ })).toBeInTheDocument();
+  const p = useAppStore.getState().profiles[id];
+  // The retry did not promote the card: the schedule is the one set by the first (wrong) answer.
+  expect(p.leitner['a01-l01-r1']).toEqual(afterFirst);
+  expect(afterFirst.box).toBe(1);
+  expect(before.box).toBe(1);
+  expect(p.xp).toBeGreaterThan(xpBefore);
+});
+
 it('focuses each new review question and preserves the explanation of a correct answer', () => {
   seedProfile();
   const store = useAppStore.getState();

@@ -12,6 +12,7 @@ import { markUserInteraction, playSound } from '@/engine/sound';
 import { stickerTilt } from '@/motion/tokens';
 import { runSequence } from '@/motion/waapi';
 import { useAppStore } from '@/store/useAppStore';
+import { CompanionGate } from '@/components/ui/CompanionGate';
 
 /**
  * The two mode cards preview their own skin (spec 8.7). The page has no `data-mode` yet, so each card re-declares
@@ -185,8 +186,20 @@ export const OnboardingPage: React.FC = () => {
     apply();
   };
 
+  const [proGateOpen, setProGateOpen] = useState(false);
+
+  // Pro opens free chat with the AI tutor, so choosing it goes through the same adult gate as switching in Settings.
+  // Profiles that are already Pro are never asked again.
   const handleFinish = () => {
     markUserInteraction();
+    if (mode === 'pro') {
+      setProGateOpen(true);
+      return;
+    }
+    createAndEnter();
+  };
+
+  const createAndEnter = () => {
     playSound('star', true);
     const cleanName = nickname.trim().slice(0, 12) || (mode === 'junior' ? 'Raka' : 'Nadia');
     const createdId = createProfile({
@@ -463,6 +476,17 @@ export const OnboardingPage: React.FC = () => {
           </Button>
         )}
       </div>
+
+      <CompanionGate
+        open={proGateOpen}
+        onClose={() => setProGateOpen(false)}
+        onUnlock={() => {
+          setProGateOpen(false);
+          createAndEnter();
+        }}
+        title="Izin pendamping untuk Mode Pro"
+        description="Mode Pro punya obrolan dengan tutor AI dan kode sungguhan. Minta orang tua, guru, atau orang dewasa lain menjawab hitungan ini. Untuk anak SD, pilih Mode Petualang."
+      />
     </div>
   );
 };

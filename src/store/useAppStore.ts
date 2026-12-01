@@ -13,7 +13,7 @@ import {
 } from '@/content/schema';
 import { addDaysLocal, formatLocalDate, getIsoWeekKey } from '@/engine/date';
 import { scheduleNextCard, type LeitnerBox } from '@/engine/leitner';
-import { XP_RULES, calculateLessonXp, calculateStars } from '@/engine/scoring';
+import { XP_RULES, calculateLessonXpWithReplay, calculateStars } from '@/engine/scoring';
 
 const STORAGE_KEY = 'petualang-web';
 export const MAX_PROFILES = 4;
@@ -123,7 +123,12 @@ export interface AppActions {
     isSideQuest?: boolean;
     allWorldLessonsCompletedInA8With3Stars?: boolean;
     spotbugCorrectTotalIncrement?: number;
-  }) => { xpEarned: number; stars: 0 | 1 | 2 | 3; newBadges: string[] };
+  }) => {
+    xpEarned: number;
+    stars: 0 | 1 | 2 | 3;
+    newBadges: string[];
+    replay?: { practiceXp: number; starBonusXp: number };
+  };
   completeBoss: (params: {
     worldId: string;
     scoreRatio: number;
@@ -387,14 +392,15 @@ export const useAppStore = create<AppStore>()(
 
         const todayStr = formatLocalDate();
         const stars = calculateStars(params.firstTryCorrect, params.totalQuestions);
-        const xpEarned = calculateLessonXp({
+        const prevLesson = cur.lessons[params.lessonId];
+        const { xpEarned, replay } = calculateLessonXpWithReplay({
           firstTryCorrect: params.firstTryCorrect,
           retryCorrect: params.retryCorrect,
           stars,
           isSideQuest: params.isSideQuest,
+          prev: prevLesson,
+          today: todayStr,
         });
-
-        const prevLesson = cur.lessons[params.lessonId];
         const bestStars = Math.max(prevLesson?.stars ?? 0, stars) as 0 | 1 | 2 | 3;
 
         const nextStickers =
@@ -421,6 +427,8 @@ export const useAppStore = create<AppStore>()(
               completedAt: prevLesson?.completedAt ?? todayStr,
               stepIndex: undefined,
               attempts: (prevLesson?.attempts ?? 0) + 1,
+              lastPracticeXpDate:
+                replay && replay.practiceXp > 0 ? todayStr : prevLesson?.lastPracticeXpDate,
             },
           },
           stickers: nextStickers,
@@ -439,7 +447,7 @@ export const useAppStore = create<AppStore>()(
           a8All3Stars: params.allWorldLessonsCompletedInA8With3Stars,
         });
 
-        return { xpEarned, stars, newBadges };
+        return { xpEarned, stars, newBadges, replay };
       },
 
       completeBoss: (params) => {
@@ -462,6 +470,7 @@ export const useAppStore = create<AppStore>()(
                 stars: 1,
                 completedAt: todayStr,
                 attempts: 1,
+                placed: true,
               };
             }
           }

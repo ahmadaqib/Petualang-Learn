@@ -114,8 +114,19 @@ export function getPetId(preference?: PetId): PetId {
   return preference && PET_IDS.includes(preference) ? preference : 'piko';
 }
 
+/** "Sinis" teases, which young learners can read as being mocked: Petualang (Junior) does not offer it. */
+export const JUNIOR_HIDDEN_PERSONALITIES: readonly PetPersonality[] = ['sinis'];
+
+export function personalitiesFor(mode: Mode): PetPersonality[] {
+  return PET_PERSONALITIES.filter((id) => mode !== 'junior' || !JUNIOR_HIDDEN_PERSONALITIES.includes(id));
+}
+
+/**
+ * The saved choice is never rewritten: a Junior profile that picked "sinis" earlier is shown the default style,
+ * and gets its choice back if it moves to Pro.
+ */
 export function getPetPersonality(mode: Mode, preference?: PetPersonality): PetPersonality {
-  if (preference && PET_PERSONALITIES.includes(preference)) return preference;
+  if (preference && personalitiesFor(mode).includes(preference)) return preference;
   return mode === 'junior' ? 'ramah' : 'langsung';
 }
 

@@ -1117,7 +1117,7 @@ export const lessons: Lesson[] = [
           id: 'a04-l03-q2',
           type: 'analogy',
           prompt: t(
-            'Pak Udin memeriksa 50 barang dengan aturan yang sama. Apa yang cocok dipakai?',
+            'Rani memeriksa 50 barang dengan aturan yang sama. Apa yang cocok dipakai?',
             'Satu perintah yang sama perlu dijalankan untuk 50 produk di gudang. Apa yang paling cocok?',
           ),
           choices: [
