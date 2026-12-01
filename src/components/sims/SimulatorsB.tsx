@@ -392,7 +392,7 @@ export const PembacaGelangJwtSim: React.FC<SimComponentProps> = ({ onCompleteInt
       }}
       onReset={() => setTampered(false)}
     >
-      <div className="pw-code break-all rounded-[var(--radius-md)] bg-[var(--surface-well)] p-3 text-xs text-[var(--ink)]">
+      <div className="pw-code [overflow-wrap:anywhere] rounded-[var(--radius-md)] bg-[var(--surface-well)] p-3 text-xs text-[var(--ink)]">
         <span className="text-[var(--err-600)]">eyJhbGciOiJIUzI1NiJ9</span>.
         <span className="text-[var(--warn-700)]">{tampered ? 'eyJyb2xlIjoiYWRtaW4ifQ' : 'eyJyb2xlIjoicGVtYmVsaSJ9'}</span>.
         <span className="text-[var(--ok-600)]">7mK2xQ9vR_sig</span>

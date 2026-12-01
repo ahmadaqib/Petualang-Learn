@@ -64,7 +64,7 @@ export const LabPage: React.FC = () => {
       </header>
 
       <div className="grid gap-[var(--gap-group)] lg:grid-cols-[16rem_minmax(0,1fr)]">
-        <nav aria-label="Daftar latihan" className="space-y-2">
+        <nav aria-label="Daftar latihan" className="order-2 space-y-2 lg:order-1">
           {LAB_EXERCISES.map((ex) => {
             const unlocked = open.includes(ex);
             const isDone = done.has(ex.id);
@@ -100,11 +100,14 @@ export const LabPage: React.FC = () => {
           })}
         </nav>
 
-        {current ? (
-          <Workspace key={current.id} exercise={current} soundEnabled={profile.settings.soundEnabled} onPassed={() => markDone(current.id)} />
-        ) : (
-          <p className="pw-body">Buka dunia Hutan HTML untuk memulai latihan pertama.</p>
-        )}
+        {/* On a phone the editor comes first; the list of tasks follows it. */}
+        <div className="order-1 lg:order-2">
+          {current ? (
+            <Workspace key={current.id} exercise={current} soundEnabled={profile.settings.soundEnabled} onPassed={() => markDone(current.id)} />
+          ) : (
+            <p className="pw-body">Buka dunia Hutan HTML untuk memulai latihan pertama.</p>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -202,7 +205,7 @@ const Workspace: React.FC<{ exercise: LabExercise; soundEnabled: boolean; onPass
                 check();
               }
             }}
-            className="h-[18rem] w-full rounded-[var(--radius-md)] border-2 border-[var(--line-strong)] bg-white"
+            className="h-[12rem] w-full rounded-[var(--radius-md)] border-2 border-[var(--line-strong)] bg-white md:h-[18rem]"
           />
         </div>
       </div>

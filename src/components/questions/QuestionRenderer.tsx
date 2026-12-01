@@ -592,7 +592,7 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
                   {verdict && <JudgeMark verdict={verdict} />}
                   <span className="opacity-80">{num}</span>
                 </span>
-                <span className="flex-1 break-all">{line}</span>
+                <span className="flex-1 [overflow-wrap:anywhere]">{line}</span>
               </button>
             );
           })}
