@@ -33,6 +33,12 @@
     font-size: max(16px, 1rem);
   }
 
+  /* A field that hides its own outline inside a styled box: the box carries the same static ring. */
+  .pw-focus-ring-within:has(:focus-visible) {
+    outline: 3px solid var(--world-700);
+    outline-offset: 3px;
+  }
+
   /* Static 3 px ring (spec 10.2). Never removed and never animated. */
   :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
     outline: 3px solid var(--world-700);

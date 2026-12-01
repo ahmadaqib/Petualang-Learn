@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { PET_IDS, PET_PERSONALITIES, type PetId, type PetPersonality } from '@/content/petContract';
-import { getPetId, getPetPersonality, PET_DETAILS, PET_PERSONALITY_LABELS } from '@/content/petTips';
+import { PET_IDS, type PetId, type PetPersonality } from '@/content/petContract';
+import { getPetId, getPetPersonality, personalitiesFor, PET_DETAILS, PET_PERSONALITY_LABELS } from '@/content/petTips';
 import { useAppStore } from '@/store/useAppStore';
 import { PetPortrait } from './PetPortrait';
 
@@ -65,7 +65,7 @@ export function PetSettings() {
           onChange={(event) => updateSettings({ petPersonality: event.currentTarget.value as PetPersonality })}
           className="min-h-11 max-w-full rounded-[var(--radius-sm)] border border-[var(--line-strong)] bg-[var(--paper)] px-3 font-bold text-[var(--ink)]"
         >
-          {PET_PERSONALITIES.map((id) => <option key={id} value={id}>{PET_PERSONALITY_LABELS[id]}</option>)}
+          {personalitiesFor(mode).map((id) => <option key={id} value={id}>{PET_PERSONALITY_LABELS[id]}</option>)}
         </select>
       </label>
 

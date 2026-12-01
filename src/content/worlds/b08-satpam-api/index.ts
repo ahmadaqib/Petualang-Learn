@@ -1459,7 +1459,7 @@ export const lessons: Lesson[] = [
     objective: t('Kamu bisa mengenali celah BOLA/IDOR, Mass Assignment, dan kebocoran data, lalu mencegahnya di server.'),
     estMinutes: 6,
     introducesTerms: ['bola-idor'],
-    usesTerms: ['api', 'server', 'autentikasi', 'rate-limit', 'cors', 'https', 'rahasia-frontend', 'signature-webhook'],
+    usesTerms: ['api', 'server', 'autentikasi', 'rate-limit', 'cors', 'https', 'signature-webhook'],
     atWork: 'Kamu akan menguji API dengan Postman: ganti nomor di alamat dan lihat apakah data orang lain terbuka.',
     warmupFrom: 'b08-l04',
     steps: [

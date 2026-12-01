@@ -378,8 +378,8 @@ export const lessons: Lesson[] = [
           type: 'scenario',
           modes: ['junior'],
           story: t(
-            'Bu Laras menempel label "Mulai" di depan kardus. Setelah kardus penuh, ia menempel label lain di belakang.',
-            'Bu Laras menempel label "Mulai" di depan kardus, lalu label penutup di belakang setelah kardus penuh.',
+            'Nadia menempel label "Mulai" di depan kardus. Setelah kardus penuh, ia menempel label lain di belakang.',
+            'Nadia menempel label "Mulai" di depan kardus, lalu label penutup di belakang setelah kardus penuh.',
           ),
           prompt: t('Label di belakang kardus itu mirip tag apa?'),
           choices: [

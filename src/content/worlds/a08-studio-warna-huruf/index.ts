@@ -99,7 +99,7 @@ export const world: World = {
         ],
         answer: 'pri',
         explainCorrect: t(
-          'Merah, kuning, dan biru tidak lahir dari warna lain. Seperti tiga cat di palet Bu Laras.',
+          'Merah, kuning, dan biru tidak lahir dari warna lain. Seperti tiga cat di palet Nadia.',
           'Merah, kuning, dan biru adalah tiga warna primer. Dari ketiganya lahir warna lain.',
         ),
         tags: ['roda-warna'],
@@ -452,7 +452,7 @@ export const lessons: Lesson[] = [
     steps: [
       storyStep('a08/roda-cat.svg', [
         rText(
-          'Bu Laras punya 3 cat di palet: merah, kuning, dan biru. Ia mencampurnya menjadi banyak warna. Warna apa saja yang lahir?',
+          'Nadia punya 3 cat di palet: merah, kuning, dan biru. Ia mencampurnya menjadi banyak warna. Warna apa saja yang lahir?',
           'Kamu memilih warna untuk sebuah halaman web, tetapi tidak yakin mana yang serasi. Roda warna adalah lingkaran 12 warna yang menunjukkan hubungan antarwarna.',
         ),
       ]),
@@ -504,7 +504,7 @@ export const lessons: Lesson[] = [
           'Merah, kuning, dan biru tidak bisa dibuat dari warna lain. Hijau, jingga, dan ungu adalah campurannya, seperti cat di palet.',
           'Primer (merah, kuning, biru) tidak bisa dibuat dari warna lain. Sekunder (jingga, hijau, ungu) adalah campuran dua primer.',
         ),
-        hints: [t('Ingat tiga cat di palet Bu Laras.'), undefined],
+        hints: [t('Ingat tiga cat di palet Nadia.'), undefined],
         tags: ['roda-warna'],
       }),
       conceptStep({
@@ -1776,8 +1776,8 @@ export const lessons: Lesson[] = [
           id: 'a08-l04-q5',
           type: 'scenario',
           story: t(
-            'Di aplikasi belajar Pak Udin, seluruh latar berwarna biru terang. Tombol "Mulai Kuis" juga biru terang, jadi tenggelam.',
-            'Di aplikasi belajar Pak Udin, seluruh latar berwarna biru terang mencolok. Tombol "Mulai Kuis" yang juga biru terang jadi tenggelam.',
+            'Di aplikasi belajar Raka, seluruh latar berwarna biru terang. Tombol "Mulai Kuis" juga biru terang, jadi tenggelam.',
+            'Di aplikasi belajar Raka, seluruh latar berwarna biru terang mencolok. Tombol "Mulai Kuis" yang juga biru terang jadi tenggelam.',
           ),
           prompt: t('Apa perbaikan terbaiknya?', 'Perbaikan terbaik dengan aturan 60-30-10 adalah apa?'),
           difficulty: 2,

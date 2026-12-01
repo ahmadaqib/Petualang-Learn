@@ -9,7 +9,7 @@ import { getAnswerExplanation } from '@/engine/answerFeedback';
 import { celebrate } from '@/engine/celebrations';
 import { formatLocalDate } from '@/engine/date';
 import { getBoxDistribution, getDueLeitnerCards } from '@/engine/leitner';
-import { evaluateQuestionAnswer, shuffleArray } from '@/engine/queue';
+import { evaluateQuestionAnswer, shuffleArray, shuffleQuestionChoices } from '@/engine/queue';
 import {
   createVisibleTimer,
   formatDuration,
@@ -42,6 +42,8 @@ interface ReviewEntry {
   cardId: string;
   originLabel: string;
   q: Question;
+  /** A card missed earlier in this session, asked once more at the end. Leitner only counts the first answer. */
+  retry?: boolean;
 }
 
 interface SessionDone {
@@ -222,11 +224,15 @@ export const ReviewBoxPage: React.FC = () => {
       reader.stop();
       const ok = evaluateQuestionAnswer(cur.q, answerVal);
 
-      if (!isFreePractice) {
+      if (!isFreePractice && !cur.retry) {
         const res = answerLeitnerCard(cur.cardId, ok);
         if (ok && res.nextBox > res.prevBox) setUpgradedCount((u) => u + 1);
       }
-      if (ok) correctRef.current += 1;
+      if (ok && !cur.retry) correctRef.current += 1;
+      // Retrieval practice: a missed card comes back once at the end of the session, choices reshuffled.
+      if (!ok && !cur.retry && !isFreePractice) {
+        setSessionCards((cards) => [...cards, { ...cur, q: shuffleQuestionChoices(cur.q), retry: true }]);
+      }
 
       const judged = judgeParts(cur.q, answerVal);
       const almost = !ok && judged.partial && judged.total > 0 && judged.right / judged.total >= ALMOST_RATIO;
@@ -245,7 +251,8 @@ export const ReviewBoxPage: React.FC = () => {
       }
 
       const xpBefore = profile.xp;
-      const xpEarned = isFreePractice ? 0 : completeLeitnerSession(sessionCards.length);
+      const reviewedCount = sessionCards.filter((c) => !c.retry).length;
+      const xpEarned = isFreePractice ? 0 : completeLeitnerSession(reviewedCount);
 
       let kilatResult: SessionDone['kilat'] = null;
       if (timerRef.current) {
@@ -254,15 +261,15 @@ export const ReviewBoxPage: React.FC = () => {
         timerRef.current = null;
         kilatResult = {
           ms,
-          result: recordAttempt(profile.id, kilatRecordKey(sessionCards.length), {
+          result: recordAttempt(profile.id, kilatRecordKey(reviewedCount), {
             firstTry: correctRef.current,
-            total: sessionCards.length,
+            total: reviewedCount,
             ms,
           }),
         };
       }
       setSessionDone({
-        reviewed: sessionCards.length,
+        reviewed: reviewedCount,
         xpEarned,
         xpBefore,
         upgraded: upgradedCount,
@@ -296,7 +303,7 @@ export const ReviewBoxPage: React.FC = () => {
         </div>
 
         <main
-          key={cur.cardId}
+          key={`${cur.cardId}${cur.retry ? '-retry' : ''}`}
           data-enter={idx > 0 ? 'right' : undefined}
           data-rm="fade"
           className={`flex flex-1 flex-col gap-5 ${idx > 0 ? 'pw-enter' : ''}`}
@@ -308,7 +315,11 @@ export const ReviewBoxPage: React.FC = () => {
             as="h1"
             headingRef={promptRef}
             reading={reader.reading}
-            eyebrow={<p className="pw-small m-0 text-[var(--ink-3)]">Dari {cur.originLabel}</p>}
+            eyebrow={
+              <p className="pw-small m-0 text-[var(--ink-3)]">
+                {cur.retry ? 'Coba sekali lagi · ' : ''}Dari {cur.originLabel}
+              </p>
+            }
             action={
               reader.canSpeak ? (
                 <ReadAloudButton mode={mode} speaking={reader.speaking} onToggle={reader.toggle} />

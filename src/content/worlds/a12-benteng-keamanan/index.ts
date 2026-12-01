@@ -769,8 +769,8 @@ export const lessons: Lesson[] = [
         id: 'a12-l02-q2j',
         type: 'scenario',
         modes: ['junior'],
-        story: t('Siapa saja boleh menempel di papan kelas. Pak Udin menjaganya.', 'Papan pengumuman kelas boleh ditempeli siapa saja, dan Pak Udin yang menjaganya.'),
-        prompt: t('Apa tugas Pak Udin?'),
+        story: t('Siapa saja boleh menempel di papan kelas. Raka menjaganya.', 'Papan pengumuman kelas boleh ditempeli siapa saja, dan Raka yang menjaganya.'),
+        prompt: t('Apa tugas Raka?'),
         difficulty: 1,
         choices: [
           { id: 'cek', label: t('Memeriksa setiap kertas dulu') },
@@ -884,7 +884,7 @@ export const lessons: Lesson[] = [
         ],
         answer: { s1: 'ok', s2: 'bad', s3: 'ok', s4: 'bad' },
         explainCorrect: t('Periksa kertas sebelum ditempel. Tampilkan komentar sebagai tulisan biasa.'),
-        hints: [t('Ingat Pak Udin yang memeriksa setiap kertas.'), undefined],
+        hints: [t('Ingat Raka yang memeriksa setiap kertas.'), undefined],
         tags: ['xss', 'sanitasi'],
       }),
       qStep(
@@ -962,7 +962,7 @@ export const lessons: Lesson[] = [
           answer: false,
           explainCorrect: t('Pernyataan itu keliru. Tulisan rapi pun bisa berisi perintah jahat.'),
           explainWrong: t('Rapi tidak berarti aman. Perintah jahat bisa ditulis dengan rapi.'),
-          hints: [t('Ingat Pak Udin memeriksa setiap kertas.')],
+          hints: [t('Ingat Raka memeriksa setiap kertas.')],
           tags: ['xss'],
         }),
       ),
@@ -1023,7 +1023,7 @@ export const lessons: Lesson[] = [
           'Tulisan biasa hanya dibaca, tidak ikut bekerja. Itu cara paling aman.',
           'textContent tidak pernah menjalankan tag atau skrip di dalam teks.',
         ),
-        hints: [t('Ingat Pak Udin: kertas tampil sebagai tulisan biasa.', 'Cari properti yang menampilkan isi sebagai teks.')],
+        hints: [t('Ingat Raka: kertas tampil sebagai tulisan biasa.', 'Cari properti yang menampilkan isi sebagai teks.')],
         tags: ['xss', 'dom'],
       }),
       makeTf({

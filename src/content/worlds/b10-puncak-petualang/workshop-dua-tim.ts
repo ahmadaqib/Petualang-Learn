@@ -22,6 +22,7 @@ export const twoTeamsOneContract = makeLesson({
   estMinutes: 7,
   introducesTerms: [],
   usesTerms: ['kontrak-api', 'openapi', 'frontend', 'backend', 'endpoint', 'json', 'status-code', 'git', 'deploy'],
+  recapsTerms: ['git', 'deploy'],
   warmupFrom: 'b10-sq1',
   atWork: 'Simpan kontrak di repo, ubah lewat pull request, dan biarkan CI menguji balasan terhadap kontrak.',
   steps: [
@@ -42,7 +43,9 @@ export const twoTeamsOneContract = makeLesson({
         rTerm('kontrak-api', 'kontrak'),
         rText(' dalam format '),
         rTerm('openapi', 'OpenAPI'),
-        rText('. File itu disimpan di repo, dan setiap perubahannya lewat pull request yang direview kedua tim.'),
+        rText('. File itu disimpan di '),
+        rTerm('git', 'repo Git'),
+        rText(', dan setiap perubahannya lewat pull request yang direview kedua tim.'),
       ],
     }),
     qStep(makeMcq({

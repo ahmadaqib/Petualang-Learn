@@ -75,7 +75,23 @@ npm run validate:content   # Validasi skema Zod & aturan kurikulum seluruh 22 du
 npm run check:contrast     # Uji rasio kontras WCAG 2.1 AA untuk tema & seluruh warna dunia
 npm run typecheck          # Pemeriksaan tipe TypeScript ketat
 npm test                   # Jalankan unit test Vitest
-npm run build              # Validasi penuh + build produksi ke dist/
+npm run build              # Validasi penuh + build produksi ke dist/ + cek budget ukuran
+npm run check:size         # Ukuran JS/CSS muatan awal (gzip) terhadap budget
+```
+
+### Menjaga progres pengguna
+
+Progres hanya tersimpan di `localStorage` perangkat (kunci `petualang-web`, versi persist 2). Tidak ada salinan di server, jadi data yang rusak tidak bisa dipulihkan. `tests/progress-safety.test.ts` menjaga hal berikut:
+
+- Profil yang disimpan build lama (`tests/fixtures/persistedV2.ts`) tetap terbaca utuh. Jangan ubah fixture ini supaya test lulus.
+- Build lama tetap membaca profil yang berisi field baru, sehingga rollback aman. Field baru selalu opsional.
+- Kode ekspor `PW1.` lama tetap bisa diimpor.
+- ID world, pelajaran, soal, kartu ulang, anchor, stiker, lencana, istilah, dan pet tidak diganti atau dihapus. Teks boleh berubah, ID tidak.
+
+Kalau menambah ID dengan sengaja, perbarui baseline-nya:
+
+```bash
+UPDATE_ID_BASELINE=1 npx vitest run tests/progress-safety.test.ts
 ```
 
 ---

@@ -9,7 +9,8 @@
     "check:contrast": "tsx scripts/check-contrast.ts",
     "check:colors": "tsx scripts/check-hardcoded-colors.ts",
     "typecheck": "tsc --noEmit",
-    "build": "npm run validate:content && npm run check:contrast && npm run check:colors && tsc --noEmit && vite build",
+    "check:size": "node scripts/check-bundle-size.mjs",
+    "build": "npm run validate:content && npm run check:contrast && npm run check:colors && tsc --noEmit && vite build && npm run check:size",
     "preview": "vite preview",
     "test": "vitest run"
   },

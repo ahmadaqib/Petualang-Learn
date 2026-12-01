@@ -1047,7 +1047,7 @@ const HotspotInteractive: React.FC<{
   return (
     <div className="space-y-3">
       <div className="rounded-[var(--radius-lg)] border-2 border-[var(--line)] bg-[var(--surface-well)] p-4">
-        <p className="mb-3 text-xs font-bold uppercase tracking-wider text-[var(--ink-2)]">Ketuk area diagram yang tepat</p>
+        <p className="pw-kicker mb-3">Ketuk bagian yang tepat</p>
         <div className="grid gap-2.5 sm:grid-cols-2">
           {question.regions.map((reg) => {
             const selected = value === reg.id;

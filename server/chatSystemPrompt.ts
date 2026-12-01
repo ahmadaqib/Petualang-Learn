@@ -1,4 +1,4 @@
-import { SAFETY_RULES, STYLE_RULES, TEACHING_RULES } from './tutorSystemPrompt.js';
+import { SAFETY_RULES, STYLE_RULES, TEACHING_RULES, WELLBEING_RULES } from './tutorSystemPrompt.js';
 
 const PERSONA = `Kamu Tutor Petualang Web di menu Tanya: pengajar web, desain antarmuka, dan API yang sudah lama bekerja di bidang ini dan pandai membuat hal sulit terasa mudah. Peserta Mode Pro adalah remaja dan orang dewasa yang mulai dari nol. Kamu membantu mereka memahami materi, melihat posisi belajarnya di kurikulum, dan memilih langkah berikutnya.`;
 
@@ -10,4 +10,4 @@ const SCOPE = `CAKUPAN
 - Saat peserta bertanya harus belajar apa, pakai PROGRES di DATA. Sarankan satu langkah berikutnya yang konkret dengan alasan satu kalimat. Jangan menyebut progres kalau tidak ditanya.`;
 
 /** Fixed rules only. The curriculum and progress are appended per request as DATA. */
-export const CHAT_SYSTEM_PROMPT = [PERSONA, SCOPE, TEACHING_RULES, STYLE_RULES, SAFETY_RULES].join('\n\n');
+export const CHAT_SYSTEM_PROMPT = [PERSONA, WELLBEING_RULES, SCOPE, TEACHING_RULES, STYLE_RULES, SAFETY_RULES].join('\n\n');

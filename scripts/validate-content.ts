@@ -43,6 +43,8 @@ declare const process: {
 };
 import { GLOSSARY_TERMS } from '../src/content/glossary';
 import { STICKERS } from '../src/content/stickers';
+import { findTermGaps } from '../src/content/termPrerequisites';
+import { ANALOGY_CHARACTERS } from '../src/content/characters';
 
 interface FsLike {
   existsSync(path: string): boolean;
@@ -1456,6 +1458,47 @@ function main(): void {
             `World ${world.id} anchor ${aq.id}: pertanyaan jangkar sama persis dengan soal pelajaran di dunia ini`,
           );
         }
+      }
+    }
+  }
+
+  // Istilah menurut jalur unlock: dunia yang bisa dilewati tidak dihitung sudah diajarkan.
+  // Pro: wajib nol. Junior: masih laporan (kebanyakan istilah diperkenalkan di pelajaran khusus Pro).
+  const gaps = findTermGaps(orderedWorlds, LESSONS_BY_ID);
+  for (const g of gaps.filter((x) => x.mode === 'pro')) {
+    errors.push(
+      `Lesson ${g.lessonId} (pro): usesTerms "${g.termId}" belum tentu sudah diajarkan menurut jalur unlock. Tautkan istilahnya dengan rTerm dan tambahkan ke recapsTerms, atau hapus dari usesTerms bila tidak dipakai.`,
+    );
+  }
+  const juniorGaps = gaps.filter((x) => x.mode === 'junior');
+  if (juniorGaps.length > 0) {
+    warnings.push(`Istilah Junior menurut jalur unlock: ${juniorGaps.length} celah (contoh: ${juniorGaps.slice(0, 3).map((g) => `${g.lessonId}:${g.termId}`).join(', ')})`);
+  }
+  for (const lesson of Object.values(LESSONS_BY_ID)) {
+    if (!lesson.recapsTerms) continue;
+    const linked = new Set<string>();
+    for (const st of lesson.steps) {
+      if (st.kind !== 'story' && st.kind !== 'concept') continue;
+      for (const seg of st.body) if (seg.t === 'term') linked.add(seg.termId);
+    }
+    for (const termId of lesson.recapsTerms) {
+      if (!glossaryIds.has(termId)) errors.push(`Lesson ${lesson.id}: recapsTerms "${termId}" tidak ada di glossary.ts`);
+      if (!linked.has(termId)) errors.push(`Lesson ${lesson.id}: recapsTerms "${termId}" wajib ditautkan dengan rTerm di kartu cerita atau konsep`);
+      if (!lesson.usesTerms.includes(termId)) errors.push(`Lesson ${lesson.id}: recapsTerms "${termId}" juga harus ada di usesTerms`);
+    }
+  }
+
+  // Tokoh analogi (§11.6) hanya muncul di dunia tempat analoginya hidup.
+  for (const world of orderedWorlds) {
+    const texts = [
+      ...collectStrings(world),
+      ...[...world.lessons, ...world.sideQuests].flatMap((id) => (LESSONS_BY_ID[id] ? collectStrings(LESSONS_BY_ID[id]) : [])),
+    ];
+    for (const [name, rule] of Object.entries(ANALOGY_CHARACTERS)) {
+      if ((rule.worlds as readonly string[]).includes(world.id)) continue;
+      const hit = texts.find((x) => x.includes(name));
+      if (hit) {
+        errors.push(`World ${world.id}: tokoh analogi "${name}" dipakai di luar perannya (${rule.role}). Pakai tokoh netral: "${hit.slice(0, 80)}"`);
       }
     }
   }

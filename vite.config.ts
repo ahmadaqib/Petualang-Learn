@@ -48,9 +48,8 @@ export default defineConfig({
           if (worldMatch) {
             return `world-${worldMatch[1]}`;
           }
-          if (id.includes('src/components/sims/')) {
-            return 'simulators';
-          }
+          // Simulators are not forced into one chunk: that chunk also caught modules the entry shares with them,
+          // so the entry imported it statically and every first visit downloaded all simulators.
         },
       },
     },

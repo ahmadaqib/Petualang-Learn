@@ -588,7 +588,7 @@ export const lessons: Lesson[] = [
     ),
     estMinutes: 7,
     introducesTerms: ['empat-keadaan'],
-    usesTerms: ['api', 'fetch', 'ui', 'ux', 'state-ui'],
+    usesTerms: ['api', 'fetch', 'ui', 'ux'],
     stickerId: 'empat-wajah',
     warmupFrom: 'b09-l01',
     atWork: 'Kamu akan merancang keempat keadaan ini di setiap halaman yang mengambil daftar produk atau pesanan dari API.',
@@ -1414,11 +1414,14 @@ export const lessons: Lesson[] = [
     estMinutes: 6,
     introducesTerms: ['bff'],
     usesTerms: ['frontend', 'backend', 'server', 'browser', 'api-key', 'rahasia-frontend', 'api'],
+    recapsTerms: ['rahasia-frontend'],
     warmupFrom: 'b09-l04',
     atWork: 'Kamu akan membuat Route Handler di Next.js agar kunci API berbayar tidak pernah muncul di DevTools pengunjung.',
     steps: [
       storyStep('b09/bff.svg', [
-        rText('Toko Rani memakai API cuaca berbayar, dan kuncinya tertulis di kode browser. Siapa pun bisa menyalinnya lewat DevTools, jadi kamu perlu asisten dapur yang memegang kunci itu.'),
+        rText('Toko Rani memakai API cuaca berbayar, dan '),
+        rTerm('rahasia-frontend', 'kuncinya tertulis di kode browser'),
+        rText('. Siapa pun bisa menyalinnya lewat DevTools, jadi kamu perlu asisten dapur yang memegang kunci itu.'),
       ]),
       conceptStep({
         title: t('Apa itu pola BFF?'),

@@ -22,6 +22,7 @@ export const reactComponentState = makeLesson({
   estMinutes: 6,
   introducesTerms: [],
   usesTerms: ['react-komponen', 'komponen-ui'],
+  recapsTerms: ['react-komponen', 'komponen-ui'],
   warmupFrom: 'b09-l06',
   atWork: 'Pakai satu kartu produk untuk banyak barang dan simpan jumlah pilihan di komponen yang mengendalikannya.',
   steps: [
@@ -38,7 +39,8 @@ export const reactComponentState = makeLesson({
         code: 'function KartuProduk({ nama }) {\n  return <h2>{nama}</h2>;\n}\n\nexport default function App() {\n  return <KartuProduk nama="Tas" />;\n}',
       },
       body: [
-        rText('Komponen adalah bagian tampilan yang bisa dipakai ulang. '),
+        rTerm('komponen-ui', 'Komponen'),
+        rText(' adalah bagian tampilan yang bisa dipakai ulang. '),
         rTerm('react-komponen', 'Props'),
         rText(' adalah data dari komponen induk. '),
         rCode('KartuProduk'),

@@ -8,6 +8,7 @@ import {
   qStep,
   rTerm,
   rText,
+  rPro,
   simStep,
   storyStep,
   t,
@@ -312,6 +313,8 @@ export const lessons: Lesson[] = [
       'bff',
       'openapi',
     ],
+    // tRPC is taught in the B4 side quest, which a learner may skip.
+    recapsTerms: ['trpc-soap'],
     warmupFrom: 'b09-l06',
     steps: [
       storyStep('b10/puncak-api.svg', [
@@ -335,10 +338,9 @@ export const lessons: Lesson[] = [
             ' cocok sebagai pilihan awal kalau tidak butuh kabar langsung. Pakai ',
           ),
           rTerm('graphql', 'GraphQL', 'GraphQL'),
-          rText(
-            ' si pelayan pribadi.',
-            ' kalau tiap tampilan butuh kolom data berbeda. gRPC dan tRPC cocok untuk komunikasi antar layanan internal.',
-          ),
+          rText(' si pelayan pribadi.', ' kalau tiap tampilan butuh kolom data berbeda. gRPC dan '),
+          { t: 'term', termId: 'trpc-soap', v: { junior: 'tRPC', pro: 'tRPC' }, modes: ['pro'] },
+          rPro(' cocok untuk komunikasi antar layanan internal.'),
         ],
       }),
       qStep(

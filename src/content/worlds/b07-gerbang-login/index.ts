@@ -651,6 +651,7 @@ export const lessons: Lesson[] = [
     estMinutes: 5,
     introducesTerms: ['api-key'],
     usesTerms: ['autentikasi', 'api', 'server', 'browser', 'header-body', 'cookie-cache', 'https', 'xss', 'csrf', 'rahasia-frontend'],
+    recapsTerms: ['xss', 'csrf', 'rahasia-frontend'],
     warmupFrom: 'b07-l01',
     atWork: 'Kamu akan memilih cara login yang tepat saat web, aplikasi HP, dan layanan lain memakai satu API.',
     steps: [
@@ -670,8 +671,10 @@ export const lessons: Lesson[] = [
         },
         body: [
           rTerm('api-key', 'API key'),
+          rText(' adalah kode rahasia milik aplikasi, seperti kartu akses kantor. Jangan menaruhnya di '),
+          rTerm('rahasia-frontend', 'kode frontend'),
           rText(
-            ' adalah kode rahasia milik aplikasi, seperti kartu akses kantor. Jangan menaruhnya di kode frontend, karena DevTools menampilkannya. Basic Auth mengirim nama dan sandi dalam Base64, yang bukan enkripsi. Jadi wajib lewat ',
+            ', karena DevTools menampilkannya. Basic Auth mengirim nama dan sandi dalam Base64, yang bukan enkripsi. Jadi wajib lewat ',
           ),
           rTerm('https', 'HTTPS'),
           rText('.'),

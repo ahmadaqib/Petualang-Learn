@@ -859,10 +859,10 @@ export const lessons: Lesson[] = [
           type: 'scenario',
           modes: ['junior'],
           story: t(
-            'Bu Laras menata meja kelas. Pensil dan penghapus ditaruh berjauhan. Padahal keduanya dipakai bersamaan.',
-            'Bu Laras menata meja kelas, tetapi pensil dan penghapus berjauhan. Keduanya selalu dipakai bersamaan.',
+            'Nadia menata meja kelas. Pensil dan penghapus ditaruh berjauhan. Padahal keduanya dipakai bersamaan.',
+            'Nadia menata meja kelas, tetapi pensil dan penghapus berjauhan. Keduanya selalu dipakai bersamaan.',
           ),
-          prompt: t('Apa yang sebaiknya Bu Laras lakukan?'),
+          prompt: t('Apa yang sebaiknya Nadia lakukan?'),
           difficulty: 2,
           choices: [
             { id: 'near', label: t('Dekatkan pensil dan penghapus') },
@@ -1160,10 +1160,10 @@ export const lessons: Lesson[] = [
           id: 'a07-l03-q5',
           type: 'scenario',
           story: t(
-            'Tombol Simpan di aplikasi Bu Laras berubah-ubah. Halaman 1 biru, halaman 2 hijau, halaman 3 merah.',
-            'Tombol Simpan di aplikasi Bu Laras biru di halaman 1, hijau di halaman 2, dan merah di halaman 3.',
+            'Tombol Simpan di aplikasi Nadia berubah-ubah. Halaman 1 biru, halaman 2 hijau, halaman 3 merah.',
+            'Tombol Simpan di aplikasi Nadia biru di halaman 1, hijau di halaman 2, dan merah di halaman 3.',
           ),
-          prompt: t('Apa yang paling bermasalah?', 'Prinsip mana yang paling bermasalah di aplikasi Bu Laras?'),
+          prompt: t('Apa yang paling bermasalah?', 'Prinsip mana yang paling bermasalah di aplikasi Nadia?'),
           difficulty: 2,
           choices: [
             { id: 'rep', label: t('Gaya tombol berubah-ubah', 'Repetition (gaya tombol)') },
@@ -3063,7 +3063,7 @@ export const lessons: Lesson[] = [
           id: 'a07-sq1-q4',
           type: 'scenario',
           story: t(
-            'Aplikasi catatan belanja Pak Udin punya 25 fitur di layar utama. Data menunjukkan 80% orang hanya membuka "Buat Catatan" dan "Centang Selesai".',
+            'Aplikasi catatan belanja Raka punya 25 fitur di layar utama. Data menunjukkan 80% orang hanya membuka "Buat Catatan" dan "Centang Selesai".',
           ),
           prompt: t('Tindakan mana yang paling tepat dalam Pareto Principle?'),
           difficulty: 2,
