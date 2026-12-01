@@ -1463,16 +1463,12 @@ function main(): void {
   }
 
   // Istilah menurut jalur unlock: dunia yang bisa dilewati tidak dihitung sudah diajarkan.
-  // Pro: wajib nol. Junior: masih laporan (kebanyakan istilah diperkenalkan di pelajaran khusus Pro).
+  // Wajib nol di kedua mode. Junior dihitung dari istilah yang benar-benar ditautkan di kartu Junior.
   const gaps = findTermGaps(orderedWorlds, LESSONS_BY_ID);
-  for (const g of gaps.filter((x) => x.mode === 'pro')) {
+  for (const g of gaps) {
     errors.push(
-      `Lesson ${g.lessonId} (pro): usesTerms "${g.termId}" belum tentu sudah diajarkan menurut jalur unlock. Tautkan istilahnya dengan rTerm dan tambahkan ke recapsTerms, atau hapus dari usesTerms bila tidak dipakai.`,
+      `Lesson ${g.lessonId} (${g.mode}): usesTerms "${g.termId}" belum tentu sudah diajarkan menurut jalur unlock. Tautkan istilahnya dengan rTerm dan tambahkan ke recapsTerms, atau hapus dari usesTerms bila tidak dipakai.`,
     );
-  }
-  const juniorGaps = gaps.filter((x) => x.mode === 'junior');
-  if (juniorGaps.length > 0) {
-    warnings.push(`Istilah Junior menurut jalur unlock: ${juniorGaps.length} celah (contoh: ${juniorGaps.slice(0, 3).map((g) => `${g.lessonId}:${g.termId}`).join(', ')})`);
   }
   for (const lesson of Object.values(LESSONS_BY_ID)) {
     if (!lesson.recapsTerms) continue;

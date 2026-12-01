@@ -50,15 +50,14 @@ export const world: World = {
   lessons: [
     'a08-l01',
     'a08-l02',
-    'a08-l03',
-    'a08-l04',
     'a08-l05',
     'a08-l06',
     'a08-l07',
     'a08-l08',
     'a08-l09',
   ],
-  sideQuests: [],
+  // Rebalance 2026-12: colour schemes and 60-30-10 are optional practice. IDs and saved progress are unchanged.
+  sideQuests: ['a08-l03', 'a08-l04'],
   boss: {
     title: 'Tantangan Penjaga Studio',
     greeting: t(
@@ -448,7 +447,7 @@ export const lessons: Lesson[] = [
     estMinutes: 5,
     introducesTerms: ['roda-warna'],
     usesTerms: ['ui', 'css'],
-    warmupFrom: 'a07-l08',
+    warmupFrom: 'a07-l06',
     steps: [
       storyStep('a08/roda-cat.svg', [
         rText(
@@ -1219,6 +1218,7 @@ export const lessons: Lesson[] = [
     worldId: 'a08',
     title: 'Skema warna',
     modes: ['junior', 'pro'],
+    isSideQuest: true,
     objective: t(
       'Aku bisa memilih resep warna: satu warna, bertetangga, atau berseberangan.',
       'Kamu bisa membedakan skema monokromatik, analog, komplementer, split-komplementer, triadik, dan tetradik.',
@@ -1604,6 +1604,7 @@ export const lessons: Lesson[] = [
     worldId: 'a08',
     title: 'Aturan 60-30-10',
     modes: ['junior', 'pro'],
+    isSideQuest: true,
     objective: t(
       'Aku bisa membagi warna latar, kartu, dan tombol.',
       'Kamu bisa menyusun palet produk (Primary, Accent, Neutral, Semantic) dan merancang dark mode yang nyaman.',
@@ -1611,7 +1612,7 @@ export const lessons: Lesson[] = [
     atWork: 'Kamu menentukan warna tombol utama supaya menonjol di halaman yang latarnya sudah dipilih tim desain.',
     estMinutes: 6,
     introducesTerms: ['aturan-60-30-10'],
-    usesTerms: ['ui', 'roda-warna', 'skema-warna'],
+    usesTerms: ['ui', 'roda-warna'],
     warmupFrom: 'a08-l03',
     steps: [
       storyStep('a08/berpakaian-60-30-10.svg', [
@@ -1965,8 +1966,8 @@ export const lessons: Lesson[] = [
     atWork: 'Kamu menandai kolom form yang salah dengan warna, ikon, dan pesan, bukan warna saja.',
     estMinutes: 6,
     introducesTerms: ['warna-semantik'],
-    usesTerms: ['ui', 'ux', 'skema-warna'],
-    warmupFrom: 'a08-l04',
+    usesTerms: ['ui', 'ux'],
+    warmupFrom: 'a08-l02',
     steps: [
       storyStep('a08/lampu-lalu-lintas.svg', [
         rText(

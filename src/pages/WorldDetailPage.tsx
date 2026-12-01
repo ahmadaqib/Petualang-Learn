@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, Sparkles } from 'lucide-react';
+import { ArrowLeft, Sparkles, Wrench } from 'lucide-react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { WORLD_METAS, WORLD_META_BY_ID } from '@/content/worldMeta';
 import { TOKO_RANI_QUEST } from '@/content/tokoRani';
+import { LAB_EXERCISES } from '@/content/labExercises';
 import { resolveTxt, type Profile } from '@/content/schema';
 import { STICKERS_BY_ID } from '@/content/stickers';
 import { prefetchWorldBundle, loadWorldBundle } from '@/content/worldLoader';
@@ -221,6 +222,27 @@ const WorldDetailContent: React.FC<{ profile: Profile; worldId: string; chunkErr
                 <Annot>{junior ? 'belum tahu? tidak apa-apa' : 'belum tahu? lewati saja'}</Annot>
               </span>
               <span className="flex flex-shrink-0 items-center pr-4 font-extrabold text-[var(--world-700)]">Mulai →</span>
+            </button>
+          )}
+
+          {/* Bengkel Kode (Pro): hands-on HTML and CSS for this world, outside the lessons */}
+          {!junior && worldUnlocked && LAB_EXERCISES.some((ex) => ex.worldId === meta.id) && (
+            <button
+              type="button"
+              onClick={() => navigate(`/bengkel?dunia=${meta.id}`)}
+              data-press="lg"
+              className="pw-card pw-pressable flex min-h-[72px] w-full cursor-pointer items-stretch gap-0 overflow-hidden p-0 text-left"
+            >
+              <span aria-hidden="true" className="flex w-14 flex-shrink-0 items-center justify-center bg-[var(--world-50)]">
+                <Wrench className="h-6 w-6 text-[var(--world-700)]" />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col justify-center gap-1 p-4">
+                <span className="font-extrabold text-[var(--ink)]">Bengkel Kode</span>
+                <span className="pw-small text-[var(--ink-2)]">
+                  {LAB_EXERCISES.filter((ex) => ex.worldId === meta.id).length} latihan mengetik kode sungguhan
+                </span>
+              </span>
+              <span className="flex flex-shrink-0 items-center pr-4 font-extrabold text-[var(--world-700)]">Buka →</span>
             </button>
           )}
 

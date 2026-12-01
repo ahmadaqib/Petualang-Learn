@@ -40,10 +40,10 @@ export const world: World = {
     'a07-l04',
     'a07-l05',
     'a07-l06',
-    'a07-l07',
-    'a07-l08',
   ],
-  sideQuests: ['a07-sq1', 'a07-sq2'],
+  // Rebalance 2026-12: two of the seven UX-law lessons became optional, so design no longer outweighs JavaScript.
+  // IDs, stars and saved progress are unchanged; the keeper only needs fewer lessons now.
+  sideQuests: ['a07-l07', 'a07-l08', 'a07-sq1', 'a07-sq2'],
   boss: {
     title: 'Tantangan Penjaga Galeri Desain',
     greeting: t(
@@ -2348,6 +2348,7 @@ export const lessons: Lesson[] = [
     worldId: 'a07',
     title: 'Kelompok kecil, mudah diingat',
     modes: ['junior', 'pro'],
+    isSideQuest: true,
     objective: t(
       'Aku bisa memecah info panjang dan menonjolkan satu tombol penting.',
       "Kamu bisa memakai Miller's Law, Von Restorff Effect, dan Serial Position Effect pada tampilan.",
@@ -2373,7 +2374,7 @@ export const lessons: Lesson[] = [
           rTerm('miller-law', "Miller's Law", "Miller's Law"),
           rText(
             ' berkata: ingatan kita hanya kuat menampung sekitar 7 hal sekaligus. Jadi pecah info panjang menjadi kelompok kecil.',
-            ' adalah hukum yang menyatakan bahwa memori jangka pendek menampung rata-rata 7 (±2) potong informasi. Pecah nomor, formulir, dan bacaan menjadi kelompok kecil (chunking).',
+            ' adalah hukum yang menyatakan bahwa memori jangka pendek menampung rata-rata 7 (±2) potong informasi. Riset yang lebih baru menemukan angkanya lebih kecil, sekitar 4 kelompok. Jadi pecah nomor, formulir, dan bacaan menjadi kelompok kecil (chunking).',
           ),
         ],
       }),
@@ -2400,14 +2401,14 @@ export const lessons: Lesson[] = [
               label: t('Hanya 2 hal', 'Hanya 2 atau 3 potong'),
               explainWrong: t(
                 'Kita bisa mengingat lebih dari 2 hal. Sekitar 7 hal.',
-                'Manusia mampu mengingat sekitar 5 sampai 9 potong sekaligus.',
+                "Miller's Law menyebut 5 sampai 9 potong. Riset baru memperkirakan sekitar 4 kelompok, tetap lebih dari 2.",
               ),
             },
           ],
           answer: 'seven',
           explainCorrect: t(
             'Ingatan kita menampung sekitar 7 hal. Karena itu info panjang perlu dipecah.',
-            'Kapasitas 7 (±2) membuat pengelompokan (chunking) penting dalam desain UI.',
+            "Itu angka Miller's Law. Riset baru memperkirakan sekitar 4 kelompok, jadi chunking makin penting dalam desain UI.",
           ),
           hints: [t('Ingat nomor HP yang dipecah jadi kelompok.')],
           tags: ['miller-law'],
@@ -2701,6 +2702,7 @@ export const lessons: Lesson[] = [
     worldId: 'a07',
     title: 'Hukum perasaan: Peak-End, Zeigarnik, Aesthetic-Usability',
     modes: ['pro'],
+    isSideQuest: true,
     objective: t('Kamu bisa menerapkan Peak-End Rule, Zeigarnik Effect, dan Aesthetic-Usability Effect pada alur UI.'),
     estMinutes: 5,
     introducesTerms: ['peak-end'],

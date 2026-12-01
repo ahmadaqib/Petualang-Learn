@@ -1,5 +1,6 @@
 import { clearLessonNotes } from '@/engine/lessonNotes';
 import { clearChat } from '@/engine/chatHistory';
+import { clearLab } from '@/engine/labCheck';
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import {
@@ -250,6 +251,7 @@ export const useAppStore = create<AppStore>()(
         delete nextProfiles[profileId];
         clearLessonNotes(profileId);
         clearChat(profileId);
+        clearLab(profileId);
         const remainingIds = Object.keys(nextProfiles);
         set({
           profiles: nextProfiles,
