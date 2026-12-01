@@ -16,6 +16,7 @@ import {
 import type { Lesson, World } from '@/content/schema';
 import { contractWorkflow } from './workshop-kontrak';
 import { twoTeamsOneContract } from './workshop-dua-tim';
+import { tokoRaniOpens } from './capstone-toko-rani';
 
 export const world: World = {
   id: 'b10',
@@ -31,7 +32,7 @@ export const world: World = {
   sourceChapters: ['J2-16'],
   requires: ['b09'],
   lessons: ['b10-l01'],
-  sideQuests: [contractWorkflow.id, twoTeamsOneContract.id],
+  sideQuests: [tokoRaniOpens.id, contractWorkflow.id, twoTeamsOneContract.id],
   boss: {
     title: 'Tantangan Penjaga Puncak Petualang',
     greeting: t(
@@ -840,6 +841,7 @@ export const lessons: Lesson[] = [
         'Gambar peta mini Kerajaan Petualang Web. Tandai tempat yang sudah kamu kunjungi: restoran, gudang, menara radio, gerbang, dan puncak.',
     },
   }),
+  tokoRaniOpens,
   contractWorkflow,
   twoTeamsOneContract,
 ];
