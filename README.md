@@ -21,7 +21,8 @@ Siapa pun **bebas menggunakan, mempelajari, memodifikasi, dan menyebarluaskan** 
   - **Jalur B (Aplikasi Saling Bicara):** Restoran API, Request/Response HTTP, JSON & Struktur Data, REST/GraphQL/gRPC, Polling vs SSE vs WebSocket, Webhook, Autentikasi & JWT, CORS & Rate Limiting, Integrasi Frontend, hingga Proyek Puncak.
 - **Dual Mode Adaptif:**
   - **Mode Junior (SD):** Kalimat ringkas, ukuran huruf lega, ilustrasi vektor ekspresif, dukungan bacakan suara (`id-ID`), dan tanpa mengetik kode rumit.
-  - **Mode Pro (SMP ke atas / Pemula):** Seluruh 113 pelajaran utama + 11 misi bonus, cuplikan kode nyata, soal melengkapi/mengetik sintaks, dan *placement test*.
+  - **Mode Pro (SMP ke atas / Pemula):** 109 pelajaran utama + 17 misi bonus, cuplikan kode nyata, soal melengkapi/mengetik sintaks, dan *placement test*.
+- **Bengkel Kode (Pro):** latihan mengetik HTML dan CSS sungguhan dengan pratinjau langsung dan pemeriksaan otomatis. Pratinjau berjalan di *sandbox* tanpa skrip.
 - **21+ Simulator Interaktif:** Restoran Web, Rak Label HTML, Kupas Box Model, Playground Flexbox, Mesin Blender Fungsi JS, Detektif Kontras WCAG, Perakit Request API, Dokter JSON, Pelayan GraphQL, Balap Realtime, Pembaca Gelang JWT, dan lainnya.
 - **13 Tipe Soal Interaktif & Antrean Belajar:** Pilihan ganda, analogi, sebab-akibat, skenario, batas analogi, benar/salah, urutkan langkah, pasangkan kartu, kelompokkan (*sorting*), cari bug (*spot the bug*), area visual (*hotspot*), isi rumpang, dan ketik jawaban — dilengkapi pengulangan soal salah di akhir sesi.
 - **Gamifikasi Bermakna:** Sistem 5 Kotak **Leitner** (*spaced repetition*), **53 Stiker Analogi**, kustomisasi maskot **Bito** & **8 karakter vektor orisinal**, XP & level, target mingguan, lencana pencapaian, serta uji Awal/Akhir/Retensi 7 hari.
