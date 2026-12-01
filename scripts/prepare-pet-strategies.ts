@@ -2,13 +2,23 @@ import { rename, writeFile } from 'node:fs/promises';
 import { AI_CHAT_URL } from '../server/aiProvider';
 import { WORLD_METAS } from '../src/content/worldMeta';
 import { PET_AI_STEP_KINDS, PET_AI_TIP_IDS } from '../src/content/petContract';
+import { preparedPetStrategies } from '../server/preparedPetStrategies';
+
+// --missing-only asks the model only for lessons without a prepared entry and keeps every existing entry as it is,
+// so adding a lesson never changes what learners of other lessons already get.
+const missingOnly = process.argv.includes('--missing-only');
 
 const models = [...new Set((process.env.ONEINFERENCE_MODELS ?? '').split(',').map(id => id.trim()).filter(Boolean))].slice(0, 4);
 const key = process.env.ONEINFERENCE_API_KEY;
 if (!key || !models.length) throw new Error('Configure ONEINFERENCE_API_KEY and ONEINFERENCE_MODELS before preparing the catalog.');
 
-const lessons = WORLD_METAS.flatMap(world => [...world.lessons, ...world.sideQuests])
+const allLessons = WORLD_METAS.flatMap(world => [...world.lessons, ...world.sideQuests])
   .filter(lesson => lesson.modes.includes('pro'));
+const lessons = missingOnly ? allLessons.filter(lesson => !preparedPetStrategies[lesson.id]) : allLessons;
+if (!lessons.length) {
+  console.log('Every Pro lesson already has a prepared strategy.');
+  process.exit(0);
+}
 const prompt = `Pilih strategi belajar untuk setiap judul pelajaran web. Untuk setiap judul, pilih satu strategi untuk masing-masing jenis kartu dalam urutan concept, story, sim, limit. recall mengajak peserta menjelaskan satu gagasan dari ingatan, compare membandingkan dua contoh, predict memperkirakan akibat sebuah perubahan. Pilih berdasarkan topik dan tindakan yang mungkin di kartu. Untuk simulasi utamakan prediksi atau perbandingan yang dapat diuji. Untuk batas analogi utamakan perbandingan. Keluarkan JSON object tanpa penjelasan: setiap key adalah ID persis dari input; nilainya array empat string, setiap string recall, compare, atau predict.`;
 
 type LessonSummary = Pick<(typeof lessons)[number], 'id' | 'title'>;
@@ -50,14 +60,18 @@ const lines = [
   '',
   'export const preparedPetStrategies: Readonly<Record<string, Readonly<Record<PetAiStepKind, PetAiTipId>>>> = {',
 ];
+const fresh: Record<string, string[]> = {};
 for (let start = 0; start < lessons.length; start += 20) {
   const batch = lessons.slice(start, start + 20).map(({ id, title }) => ({ id, title }));
-  const rows = await prepare(batch);
-  for (const { id } of batch) {
-    const fields = PET_AI_STEP_KINDS.map((kind, i) => kind + ": '" + rows[id][i] + "'").join(', ');
-    lines.push("  '" + id + "': { " + fields + ' },');
-  }
+  Object.assign(fresh, await prepare(batch));
   console.log('Prepared', start + batch.length, '/', lessons.length);
+}
+for (const { id } of allLessons) {
+  const kept = preparedPetStrategies[id];
+  const row = fresh[id] ?? (kept ? PET_AI_STEP_KINDS.map(kind => kept[kind]) : undefined);
+  if (!row) continue;
+  const fields = PET_AI_STEP_KINDS.map((kind, i) => kind + ": '" + row[i] + "'").join(', ');
+  lines.push("  '" + id + "': { " + fields + ' },');
 }
 lines.push('};', '');
 const destination = new URL('../server/preparedPetStrategies.ts', import.meta.url);
