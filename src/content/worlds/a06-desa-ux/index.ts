@@ -1285,6 +1285,7 @@ export const lessons: Lesson[] = [
     estMinutes: 6,
     introducesTerms: ['prototype'],
     usesTerms: ['wireframe', 'ux', 'ui', 'design-thinking'],
+    recapsTerms: ['wireframe'],
     stickerId: 'denah-rumah',
     warmupFrom: 'a06-l03',
     atWork: 'Kamu akan membuat prototype di alat desain, lalu menunjukkannya ke pemakai sebelum programmer mulai menulis kode.',

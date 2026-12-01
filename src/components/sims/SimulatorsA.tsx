@@ -566,7 +566,7 @@ export const FittsTargetSim: React.FC<SimComponentProps> = ({ mode, onCompleteIn
               setHits((h) => ({ ...h, small: h.small + 1 }));
               onCompleteInteraction?.();
             }}
-            className="rounded-[var(--radius-xs)] border border-[var(--ink-3)] bg-[var(--paper)] px-2 py-0.5 text-[10px] cursor-pointer"
+            className="rounded-[var(--radius-xs)] border border-[var(--ink-3)] bg-[var(--paper)] px-2 py-0.5 text-[length:var(--fs-micro)] cursor-pointer"
           >
             Kecil ({hits.small})
           </button>

@@ -2127,6 +2127,7 @@ export const lessons: Lesson[] = [
     estMinutes: 7,
     introducesTerms: ['deploy'],
     usesTerms: ['wireframe', 'prototype', 'html', 'css', 'git', 'browser'],
+    recapsTerms: ['wireframe'],
     atWork: 'Kamu akan menguji di staging sebelum deploy ke production, lalu membuka Console bila ada error.',
     warmupFrom: 'a11-l06',
     steps: [

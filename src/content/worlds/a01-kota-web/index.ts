@@ -1203,6 +1203,8 @@ export const lessons: Lesson[] = [
     estMinutes: 6,
     introducesTerms: ['dns', 'request', 'response'],
     usesTerms: ['browser', 'server', 'frontend', 'backend'],
+    // Petualang meets browser and server here first (A1 L3 is Pro only): the cards below explain both.
+    recapsTerms: ['browser', 'server'],
     stickerId: 'ojek-paket',
     warmupFrom: 'a01-l02',
     atWork:

@@ -145,7 +145,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideNav = false })
             <span className="pw-poster inline-flex rounded-[var(--radius-lg)] p-1.5">
               <BrandLogo size={40} />
             </span>
-            <span className="text-[10px] font-extrabold tracking-tight text-[var(--ink-2)] group-hover:text-[var(--ink)]">
+            <span className="text-[length:var(--fs-micro)] font-extrabold tracking-tight text-[var(--ink-2)] group-hover:text-[var(--ink)]">
               Petualang
             </span>
           </Link>
@@ -158,7 +158,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideNav = false })
                   key={item.to}
                   to={item.to}
                   aria-current={active ? 'page' : undefined}
-                  className={`pw-pressable relative flex flex-col items-center justify-center gap-1 rounded-[var(--radius-md)] py-2.5 text-[11px] font-bold ${
+                  className={`pw-pressable relative flex flex-col items-center justify-center gap-1 rounded-[var(--radius-md)] py-2.5 text-[length:var(--fs-micro)] font-bold ${
                     active ? 'bg-[var(--world-50)] text-[var(--world-700)]' : 'text-[var(--ink-2)] hover:bg-[var(--paper-2)]'
                   }`}
                 >
@@ -167,7 +167,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideNav = false })
                   {item.badge > 0 && (
                     <span
                       aria-label={badgeLabel(item.badge)}
-                      className="absolute right-1.5 top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--star)] px-1 text-[11px] font-extrabold leading-none text-[var(--on-star)]"
+                      className="absolute right-1.5 top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--star)] px-1 text-[0.6875rem] font-extrabold leading-none text-[var(--on-star)]"
                     >
                       {item.badge > 99 ? '99+' : item.badge}
                     </span>
@@ -197,7 +197,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideNav = false })
                 key={item.to}
                 to={item.to}
                 aria-current={active ? 'page' : undefined}
-                className={`pw-pressable relative flex min-h-[var(--touch-min)] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[var(--radius-md)] px-1 py-1 text-center text-[11px] leading-tight font-bold [overflow-wrap:anywhere] ${
+                className={`pw-pressable relative flex min-h-[var(--touch-min)] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[var(--radius-md)] px-1 py-1 text-center text-[length:var(--fs-micro)] leading-tight font-bold [overflow-wrap:anywhere] ${
                   active ? 'bg-[var(--world-50)] text-[var(--world-700)]' : 'text-[var(--ink-2)]'
                 }`}
               >
@@ -206,7 +206,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, hideNav = false })
                 {item.badge > 0 && (
                   <span
                     aria-label={badgeLabel(item.badge)}
-                    className="absolute right-1 top-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--star)] px-1 text-[11px] font-extrabold leading-none text-[var(--on-star)]"
+                    className="absolute right-1 top-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--star)] px-1 text-[0.6875rem] font-extrabold leading-none text-[var(--on-star)]"
                   >
                     {item.badge > 99 ? '99+' : item.badge}
                   </span>

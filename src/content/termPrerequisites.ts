@@ -49,7 +49,11 @@ export function findTermGaps(worlds: World[], lessons: Record<string, Lesson>): 
       const taught = new Set<string>();
       for (const id of requiredWorlds(world, worlds, mode)) {
         const w = worlds.find((x) => x.id === id);
-        if (w) for (const l of mainLessons(w, lessons, mode)) for (const t of l.introducesTerms) taught.add(t);
+        if (w) {
+          for (const l of mainLessons(w, lessons, mode)) {
+            for (const t of [...l.introducesTerms, ...(l.recapsTerms ?? [])]) taught.add(t);
+          }
+        }
       }
       // Main lessons in order; side quests are optional, so they teach nothing to the lessons after them.
       const inWorld = [...world.lessons, ...world.sideQuests]
@@ -61,7 +65,8 @@ export function findTermGaps(worlds: World[], lessons: Record<string, Lesson>): 
         for (const termId of lesson.usesTerms) {
           if (!own.has(termId)) gaps.push({ lessonId: lesson.id, mode, termId });
         }
-        if (!lesson.isSideQuest) for (const t of lesson.introducesTerms) seen.add(t);
+        // A main lesson that explains a term in its own text (recapsTerms) teaches it to the lessons after it.
+        if (!lesson.isSideQuest) for (const t of [...lesson.introducesTerms, ...(lesson.recapsTerms ?? [])]) seen.add(t);
       }
     }
   }

@@ -31,9 +31,27 @@ function seedProfile() {
   return id;
 }
 
+/** Scheduled MCQ cards ask to recall first; the choices open on this button. */
+function showChoices() {
+  const btn = screen.queryByRole('button', { name: /tampilkan pilihan/ });
+  if (btn) fireEvent.click(btn);
+}
+
 function renderReview() {
   return render(<MemoryRouter initialEntries={['/ulang']}><ReviewBoxPage /></MemoryRouter>);
 }
+
+it('asks to recall before showing the choices of a scheduled card', () => {
+  seedProfile();
+  useAppStore.getState().answerLeitnerCard('a01-l01-r1', false, '2020-01-01');
+  renderReview();
+
+  fireEvent.click(screen.getByRole('button', { name: /Mulai ulang/ }));
+  expect(screen.getByText(/Coba ingat jawabannya dulu/)).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Dapur restoran' })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: /tampilkan pilihan/ }));
+  expect(screen.getByRole('button', { name: 'Dapur restoran' })).toBeInTheDocument();
+});
 
 it('explains the wrong choice in scheduled review', () => {
   seedProfile();
@@ -41,6 +59,7 @@ it('explains the wrong choice in scheduled review', () => {
   renderReview();
 
   fireEvent.click(screen.getByRole('button', { name: /Mulai ulang/ }));
+  showChoices();
   fireEvent.click(screen.getByRole('button', { name: 'Dapur restoran' }));
   fireEvent.click(screen.getByRole('button', { name: 'Periksa' }));
 
@@ -56,12 +75,14 @@ it('asks a missed card once more at the end, while Leitner keeps only the first 
   renderReview();
 
   fireEvent.click(screen.getByRole('button', { name: /Mulai ulang/ }));
+  showChoices();
   fireEvent.click(screen.getByRole('button', { name: 'Dapur restoran' }));
   fireEvent.click(screen.getByRole('button', { name: 'Periksa' }));
   const afterFirst = useAppStore.getState().profiles[id].leitner['a01-l01-r1'];
   fireEvent.click(screen.getByRole('button', { name: 'Lanjut →' }));
 
   expect(screen.getByText(/Coba sekali lagi/)).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: /tampilkan pilihan/ })).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Ruang makan' }));
   fireEvent.click(screen.getByRole('button', { name: 'Periksa' }));
   fireEvent.click(screen.getByRole('button', { name: 'Lanjut →' }));
@@ -83,6 +104,7 @@ it('focuses each new review question and preserves the explanation of a correct 
   renderReview();
 
   fireEvent.click(screen.getByRole('button', { name: /Mulai ulang/ }));
+  showChoices();
   expect(screen.getByRole('heading', { name: /Kamu duduk di restoran/ })).toHaveFocus();
   fireEvent.click(screen.getByRole('button', { name: 'Ruang makan' }));
   fireEvent.click(screen.getByRole('button', { name: 'Periksa' }));

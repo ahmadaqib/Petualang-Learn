@@ -81,7 +81,7 @@ const BoxStacks: React.FC<{ boxes: Record<1 | 2 | 3 | 4 | 5, number> }> = ({ box
           </div>
           <div className="pw-h2">{count}</div>
           <div className="text-xs font-extrabold text-[var(--ink-2)]">Kotak {boxNum}</div>
-          <div className="text-[11px] text-[var(--ink-3)]">{BOX_INTERVAL[boxNum - 1]}</div>
+          <div className="text-[length:var(--fs-micro)] text-[var(--ink-3)]">{BOX_INTERVAL[boxNum - 1]}</div>
         </li>
       );
     })}
@@ -115,6 +115,8 @@ export const ReviewBoxPage: React.FC = () => {
 
   // Pro "Kilat": a stopwatch that counts up. Never a countdown, nothing is cut short. Junior has no clock.
   const [kilat, setKilat] = useState(false);
+  /** The card whose choices are open. Scheduled MCQ cards first ask to recall the answer (retrieval before recognition). */
+  const [recalledKey, setRecalledKey] = useState('');
   const [elapsed, setElapsed] = useState(0);
   const timerRef = useRef<VisibleTimer | null>(null);
   const correctRef = useRef(0);
@@ -122,12 +124,20 @@ export const ReviewBoxPage: React.FC = () => {
 
   const mode: Mode = profile?.mode ?? 'junior';
   const current = activeSession ? sessionCards[idx] : undefined;
+  const cardKey = current ? `${current.cardId}${current.retry ? '-retry' : ''}` : '';
+  // Bringing the answer to mind before seeing options is what makes review strengthen memory. Kilat mode is about
+  // speed and free practice is light, so both skip this step, and a retry card has been seen already.
+  const recallFirst = Boolean(
+    current && current.q.type === 'mcq' && !isFreePractice && !kilat && !current.retry && !feedback && recalledKey !== cardKey,
+  );
+  // While recalling, read-aloud says the question only, never the options.
+  const readQuestion = current && !feedback ? (recallFirst && current.q.type === 'mcq' ? { ...current.q, choices: [] } : current.q) : null;
 
   const reader = useQuestionReader({
     mode,
     autoRead: Boolean(profile?.settings.autoReadAloud),
-    question: current && !feedback ? current.q : null,
-    stepKey: `${activeSession}-${idx}`,
+    question: readQuestion,
+    stepKey: `${activeSession}-${idx}-${recallFirst ? 'recall' : 'choose'}`,
     shownOrder: current?.q.type === 'order' && Array.isArray(answerVal) ? (answerVal as string[]) : undefined,
   });
 
@@ -326,24 +336,37 @@ export const ReviewBoxPage: React.FC = () => {
               ) : undefined
             }
           />
-          <QuestionRenderer
-            question={cur.q}
-            mode={mode}
-            value={answerVal}
-            onChange={setAnswerVal}
-            disabled={Boolean(feedback)}
-            isSubmitted={Boolean(feedback)}
-            isCorrect={feedback?.correct}
-            reading={reader.reading}
-            withContext={false}
-          />
+          {recallFirst ? (
+            <div className="pw-card space-y-2 p-4">
+              <p className="pw-body m-0 font-bold">
+                {mode === 'junior' ? 'Coba ingat jawabannya dulu di kepalamu.' : 'Ingat jawabannya dulu, sebelum melihat pilihan.'}
+              </p>
+              <p className="pw-small m-0 text-[var(--ink-2)]">
+                {mode === 'junior'
+                  ? 'Sudah teringat? Ketuk tombol di bawah, lalu cari jawabanmu.'
+                  : 'Mengingat tanpa petunjuk membuat ingatan lebih kuat daripada langsung memilih.'}
+              </p>
+            </div>
+          ) : (
+            <QuestionRenderer
+              question={cur.q}
+              mode={mode}
+              value={answerVal}
+              onChange={setAnswerVal}
+              disabled={Boolean(feedback)}
+              isSubmitted={Boolean(feedback)}
+              isCorrect={feedback?.correct}
+              reading={reader.reading}
+              withContext={false}
+            />
+          )}
         </main>
 
         <ActionBar
           mode={mode}
-          primaryLabel="Periksa"
-          onPrimary={checkCard}
-          primaryDisabled={!hasAnswer}
+          primaryLabel={recallFirst ? 'Sudah ingat, tampilkan pilihan' : 'Periksa'}
+          onPrimary={recallFirst ? () => setRecalledKey(cardKey) : checkCard}
+          primaryDisabled={recallFirst ? false : !hasAnswer}
           soundEnabled={profile.settings.soundEnabled}
           covered={Boolean(feedback)}
           focusKey={idx}

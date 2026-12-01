@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Sparkles } from 'lucide-react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { WORLD_METAS, WORLD_META_BY_ID } from '@/content/worldMeta';
+import { TOKO_RANI_QUEST } from '@/content/tokoRani';
 import { resolveTxt, type Profile } from '@/content/schema';
 import { STICKERS_BY_ID } from '@/content/stickers';
 import { prefetchWorldBundle, loadWorldBundle } from '@/content/worldLoader';
@@ -146,6 +147,12 @@ const WorldDetailContent: React.FC<{ profile: Profile; worldId: string; chunkErr
             <h1 className="pw-h1 mt-1 text-balance">{meta.title}</h1>
           </PosterHeading>
           <p className="pw-body">{resolveTxt(meta.tagline, profile.mode)}</p>
+          {TOKO_RANI_QUEST[meta.id] && (
+            <p className="pw-small m-0">
+              <span className="pw-kicker mr-1.5">Misi Toko Rani</span>
+              {resolveTxt(TOKO_RANI_QUEST[meta.id], profile.mode)}
+            </p>
+          )}
 
           <div className="space-y-2">
             <p className="pw-small m-0 font-bold">

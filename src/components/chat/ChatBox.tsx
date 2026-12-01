@@ -206,7 +206,7 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ threadKey, endpoint, buildBody
                     key={s}
                     type="button"
                     onClick={() => ask(s)}
-                    className="pw-pressable min-h-[var(--touch-min)] cursor-pointer rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--paper)] px-4 py-3 text-left text-[15px] text-[var(--ink)] hover:border-[var(--line-strong)] hover:bg-[var(--paper-2)]"
+                    className="pw-pressable min-h-[var(--touch-min)] cursor-pointer rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--paper)] px-4 py-3 text-left text-[0.9375rem] text-[var(--ink)] hover:border-[var(--line-strong)] hover:bg-[var(--paper-2)]"
                   >
                     {s}
                   </button>
@@ -219,7 +219,7 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ threadKey, endpoint, buildBody
                 <div key={i} ref={i === messages.length - 1 ? lastRef : undefined}>
                   {m.role === 'user' ? (
                     <div className="flex justify-end">
-                      <p className="m-0 max-w-[85%] whitespace-pre-wrap break-words rounded-[20px] rounded-br-md bg-[var(--paper-2)] px-4 py-2.5 text-[15px] leading-relaxed text-[var(--ink)]">
+                      <p className="m-0 max-w-[85%] whitespace-pre-wrap break-words rounded-[20px] rounded-br-md bg-[var(--paper-2)] px-4 py-2.5 text-[0.9375rem] leading-relaxed text-[var(--ink)]">
                         <span className="sr-only">Kamu: </span>{m.content}
                       </p>
                     </div>
@@ -228,7 +228,7 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ threadKey, endpoint, buildBody
                       <div className="mt-0.5 flex-shrink-0" aria-hidden="true"><Bito size={40} expression="idle" react={false} /></div>
                       <div className="min-w-0 flex-1">
                         <span className="sr-only">Tutor: </span>
-                        <Suspense fallback={<p className="m-0 whitespace-pre-wrap break-words text-[15px] leading-7 text-[var(--ink)]">{m.content}</p>}>
+                        <Suspense fallback={<p className="m-0 whitespace-pre-wrap break-words text-[0.9375rem] leading-7 text-[var(--ink)]">{m.content}</p>}>
                           <ChatMarkdown text={m.content} />
                         </Suspense>
                         <div className="-ml-2.5 mt-1"><CopyReply text={m.content} /></div>
@@ -255,7 +255,7 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ threadKey, endpoint, buildBody
                 <div className="flex items-start gap-3">
                   <div className="mt-0.5 flex-shrink-0" aria-hidden="true"><Bito size={40} expression="idle" react={false} /></div>
                   <div className="min-w-0 flex-1">
-                    <Suspense fallback={<p className="m-0 whitespace-pre-wrap break-words text-[15px] leading-7 text-[var(--ink)]">{live}</p>}>
+                    <Suspense fallback={<p className="m-0 whitespace-pre-wrap break-words text-[0.9375rem] leading-7 text-[var(--ink)]">{live}</p>}>
                       <ChatMarkdown text={live} />
                     </Suspense>
                     <span className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 bg-[var(--ink-3)] motion-safe:animate-pulse" aria-hidden="true" />
@@ -303,7 +303,7 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ threadKey, endpoint, buildBody
                 }
               }}
               placeholder="Tanya apa saja tentang pelajaranmu…"
-              className="max-h-[168px] min-h-[44px] flex-1 resize-none bg-transparent py-2.5 text-[15px] leading-6 text-[var(--ink)] outline-none placeholder:text-[var(--ink-3)]"
+              className="max-h-[168px] min-h-[44px] flex-1 resize-none bg-transparent py-2.5 text-[0.9375rem] leading-6 text-[var(--ink)] outline-none placeholder:text-[var(--ink-3)]"
             />
             <button
               type="submit"
