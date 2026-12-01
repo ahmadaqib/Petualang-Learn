@@ -50,7 +50,7 @@ const components: Components = {
 };
 
 const ChatMarkdown: React.FC<{ text: string }> = ({ text }) => (
-  <div className="break-words text-[15px] leading-7 text-[var(--ink)]">
+  <div className="break-words text-[0.9375rem] leading-7 text-[var(--ink)]">
     <Markdown remarkPlugins={[remarkGfm]} components={components}>{text}</Markdown>
   </div>
 );

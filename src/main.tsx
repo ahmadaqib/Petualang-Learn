@@ -5,6 +5,8 @@ import './styles/global.css';
 import { App } from './app/App';
 import { getMotionPrefs } from './motion/prefs';
 
+declare const __BUILD_ID__: string;
+
 /**
  * Root attributes that CSS reads (spec 5.3, 5.9.6):
  *  - data-fx-tier: 'off' | 'lite' | 'full'. Set at start, and refreshed only if the reduced-motion setting changes.
@@ -36,6 +38,15 @@ function setupRootAttributes(): void {
 }
 
 setupRootAttributes();
+
+// Offline support (public/sw.js). Production only, after the page has loaded, so it never competes with first paint.
+if (__BUILD_ID__ !== 'dev' && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // Unsupported or blocked (private mode): the app works online as before.
+    });
+  });
+}
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

@@ -8,9 +8,10 @@
     "validate:content": "tsx scripts/validate-content.ts",
     "check:contrast": "tsx scripts/check-contrast.ts",
     "check:colors": "tsx scripts/check-hardcoded-colors.ts",
+    "check:type": "node scripts/check-px-text.mjs",
     "typecheck": "tsc --noEmit",
     "check:size": "node scripts/check-bundle-size.mjs",
-    "build": "npm run validate:content && npm run check:contrast && npm run check:colors && tsc --noEmit && vite build && npm run check:size",
+    "build": "npm run validate:content && npm run check:contrast && npm run check:colors && npm run check:type && tsc --noEmit && vite build && npm run check:size",
     "preview": "vite preview",
     "test": "vitest run"
   },

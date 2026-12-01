@@ -950,6 +950,7 @@ export const lessons: Lesson[] = [
       'Kamu akan menjalankan daftar ini dengan tombol Tab dan audit Lighthouse sebelum rilis halaman.',
     introducesTerms: [],
     usesTerms: ['aksesibilitas', 'alt-text', 'semantik', 'kontras', 'rem-unit', 'fitts-law'],
+    recapsTerms: ['rem-unit'],
     warmupFrom: 'a10-l02',
     steps: [
       storyStep('a10/daftar-periksa-taman.svg', [

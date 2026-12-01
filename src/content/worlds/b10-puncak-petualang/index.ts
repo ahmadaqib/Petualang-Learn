@@ -314,7 +314,7 @@ export const lessons: Lesson[] = [
       'openapi',
     ],
     // tRPC is taught in the B4 side quest, which a learner may skip.
-    recapsTerms: ['trpc-soap'],
+    recapsTerms: ['trpc-soap', 'webrtc'],
     warmupFrom: 'b09-l06',
     steps: [
       storyStep('b10/puncak-api.svg', [
@@ -839,6 +839,7 @@ export const lessons: Lesson[] = [
       offlineActivity:
         'Gambar peta mini Kerajaan Petualang Web. Tandai tempat yang sudah kamu kunjungi: restoran, gudang, menara radio, gerbang, dan puncak.',
     },
-  }),  contractWorkflow,
+  }),
+  contractWorkflow,
   twoTeamsOneContract,
 ];

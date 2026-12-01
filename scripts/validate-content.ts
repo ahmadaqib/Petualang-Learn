@@ -44,7 +44,7 @@ declare const process: {
 import { GLOSSARY_TERMS } from '../src/content/glossary';
 import { STICKERS } from '../src/content/stickers';
 import { findTermGaps } from '../src/content/termPrerequisites';
-import { ANALOGY_CHARACTERS } from '../src/content/characters';
+import { ANALOGY_CHARACTERS, METAPHOR_WORDS } from '../src/content/characters';
 
 interface FsLike {
   existsSync(path: string): boolean;
@@ -1494,6 +1494,12 @@ function main(): void {
       ...collectStrings(world),
       ...[...world.lessons, ...world.sideQuests].flatMap((id) => (LESSONS_BY_ID[id] ? collectStrings(LESSONS_BY_ID[id]) : [])),
     ];
+    for (const [word, rule] of Object.entries(METAPHOR_WORDS)) {
+      if ((rule.worlds as readonly string[]).includes(world.id)) continue;
+      const re = new RegExp(`\\b${word}`, 'i');
+      const hit = texts.find((x) => re.test(x));
+      if (hit) errors.push(`World ${world.id}: metafora "${word}" milik ${rule.concept}. Di dunia ini pakai gambaran lain: "${hit.slice(0, 80)}"`);
+    }
     for (const [name, rule] of Object.entries(ANALOGY_CHARACTERS)) {
       if ((rule.worlds as readonly string[]).includes(world.id)) continue;
       const hit = texts.find((x) => x.includes(name));
