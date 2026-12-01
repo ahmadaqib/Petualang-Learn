@@ -12,7 +12,7 @@ describe('istilah menurut jalur unlock', () => {
     expect(requiredWorlds(world('b07'), WORLDS, 'pro').has('a12')).toBe(false);
   });
 
-  it('tidak ada pelajaran Pro yang memakai istilah sebelum pasti diajarkan', () => {
-    expect(findTermGaps(WORLDS, LESSONS_BY_ID).filter((g) => g.mode === 'pro')).toEqual([]);
+  it('tidak ada pelajaran yang memakai istilah sebelum pasti diajarkan, di kedua mode', () => {
+    expect(findTermGaps(WORLDS, LESSONS_BY_ID)).toEqual([]);
   });
 });

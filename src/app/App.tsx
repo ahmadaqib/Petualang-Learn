@@ -21,6 +21,7 @@ const StickerBookPage = lazy(() => import('@/pages/StickerBookPage').then((m) =>
 const ProfilePage = lazy(() => import('@/pages/ProfilePage').then((m) => ({ default: m.ProfilePage })));
 const SettingsPage = lazy(() => import('@/pages/SettingsPage').then((m) => ({ default: m.SettingsPage })));
 const GlossaryPage = lazy(() => import('@/pages/GlossaryPage').then((m) => ({ default: m.GlossaryPage })));
+const LabPage = lazy(() => import('@/pages/LabPage').then((m) => ({ default: m.LabPage })));
 const ChatPage = lazy(() => import('@/pages/ChatPage').then((m) => ({ default: m.ChatPage })));
 const LessonPlayerPage = lazy(() =>
   import('@/pages/LessonPlayerPage').then((m) => ({ default: m.LessonPlayerPage })),
@@ -219,6 +220,14 @@ export const App: React.FC = () => {
             element={
               <RequireProfile>
                 <AppShell><GlossaryPage /></AppShell>
+              </RequireProfile>
+            }
+          />
+          <Route
+            path="/bengkel"
+            element={
+              <RequireProfile>
+                <AppShell><LabPage /></AppShell>
               </RequireProfile>
             }
           />

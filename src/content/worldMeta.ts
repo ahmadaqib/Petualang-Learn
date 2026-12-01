@@ -211,10 +211,10 @@ export const WORLD_METAS: WorldMeta[] = [
       lm('a07-l04', 'a07', 'Mata suka mengelompokkan', ['junior', 'pro'], 6),
       lm('a07-l05', 'a07', 'Sedikit pilihan, letak biasa', ['junior', 'pro'], 6, 'warung-menu'),
       lm('a07-l06', 'a07', 'Tombol besar, jawaban cepat', ['junior', 'pro'], 6),
-      lm('a07-l07', 'a07', 'Kelompok kecil, mudah diingat', ['junior', 'pro'], 6),
-      lm('a07-l08', 'a07', 'Hukum perasaan: Peak-End, Zeigarnik, Aesthetic-Usability', ['pro'], 5),
     ],
     sideQuests: [
+      lm('a07-l07', 'a07', 'Kelompok kecil, mudah diingat', ['junior', 'pro'], 6, undefined, true),
+      lm('a07-l08', 'a07', 'Hukum perasaan: Peak-End, Zeigarnik, Aesthetic-Usability', ['pro'], 5, undefined, true),
       lm('a07-sq1', 'a07', 'Hukum sistem: Tesler, Pareto, Postel, Parkinson', ['pro'], 5, undefined, true),
       lm('a07-sq2', 'a07', '10 Heuristik Nielsen: bedah aplikasi ini', ['pro'], 6, undefined, true),
     ],
@@ -236,15 +236,16 @@ export const WORLD_METAS: WorldMeta[] = [
     lessons: [
       lm('a08-l01', 'a08', 'Roda warna', ['junior', 'pro'], 5),
       lm('a08-l02', 'a08', 'Warna seperti segelas sirup', ['junior', 'pro'], 5, 'sirup-hsl'),
-      lm('a08-l03', 'a08', 'Skema warna', ['junior', 'pro'], 5),
-      lm('a08-l04', 'a08', 'Aturan 60-30-10', ['junior', 'pro'], 6),
       lm('a08-l05', 'a08', 'Warna yang membawa pesan', ['junior', 'pro'], 6),
       lm('a08-l06', 'a08', 'Kontras agar terbaca', ['junior', 'pro'], 5),
       lm('a08-l07', 'a08', 'Menulis warna dalam kode', ['pro'], 5),
       lm('a08-l08', 'a08', 'Huruf yang enak dibaca', ['junior', 'pro'], 6),
       lm('a08-l09', 'a08', 'Type scale', ['pro'], 5),
     ],
-    sideQuests: [],
+    sideQuests: [
+      lm('a08-l03', 'a08', 'Skema warna', ['junior', 'pro'], 5, undefined, true),
+      lm('a08-l04', 'a08', 'Aturan 60-30-10', ['junior', 'pro'], 6, undefined, true),
+    ],
   },
   {
     id: 'a09',

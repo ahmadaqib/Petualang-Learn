@@ -65,6 +65,9 @@ export function isLessonUnlocked(
   const lesson = lessonsMap[lessonId];
   if (!lesson || !lesson.modes.includes(profile.mode)) return false;
 
+  // A lesson the learner already started or finished never locks again, even if the curriculum moved it.
+  if (profile.lessons[lessonId]) return true;
+
   if (lesson.isSideQuest) {
     // Side quest terbuka setelah pelajaran pertama dunia atau pelajaran induknya selesai
     const visible = getVisibleLessonsForWorld(world, lessonsMap, profile.mode);

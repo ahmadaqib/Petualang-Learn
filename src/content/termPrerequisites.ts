@@ -39,6 +39,19 @@ export function requiredWorlds(world: World, worlds: World[], mode: Mode): Set<s
   return out;
 }
 
+/** Terms a Junior learner actually sees: glossary links in story and concept cards that Junior is shown. */
+function juniorLinkedTerms(lesson: Lesson): Set<string> {
+  const out = new Set<string>();
+  for (const step of lesson.steps) {
+    if (step.kind !== 'story' && step.kind !== 'concept') continue;
+    if (step.kind === 'concept' && step.modes && !step.modes.includes('junior')) continue;
+    for (const seg of step.body) {
+      if (seg.t === 'term' && (!seg.modes || seg.modes.includes('junior'))) out.add(seg.termId);
+    }
+  }
+  return out;
+}
+
 const mainLessons = (world: World, lessons: Record<string, Lesson>, mode: Mode) =>
   world.lessons.map((id) => lessons[id]).filter((l): l is Lesson => Boolean(l && l.modes.includes(mode)));
 
@@ -62,7 +75,9 @@ export function findTermGaps(worlds: World[], lessons: Record<string, Lesson>): 
       const seen = new Set(taught);
       for (const lesson of inWorld) {
         const own = new Set([...seen, ...lesson.introducesTerms, ...(lesson.recapsTerms ?? [])]);
-        for (const termId of lesson.usesTerms) {
+        // usesTerms is written for the Pro text. Junior only meets a term where its card links it.
+        const used = mode === 'junior' ? lesson.usesTerms.filter((id) => juniorLinkedTerms(lesson).has(id)) : lesson.usesTerms;
+        for (const termId of used) {
           if (!own.has(termId)) gaps.push({ lessonId: lesson.id, mode, termId });
         }
         // A main lesson that explains a term in its own text (recapsTerms) teaches it to the lessons after it.
